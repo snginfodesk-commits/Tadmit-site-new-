@@ -26,7 +26,10 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel, onCta }) => {
       <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-aqua/40 to-transparent -translate-x-1/2 hidden md:block" />
 
       <div className="space-y-20 md:space-y-32 relative">
-        {steps.map((step, idx) => (
+        {steps.map((step, idx) => {
+          // A step with an illustration and no photo: the illustration takes the photo's side, enlarged.
+          const split = Boolean(step.visual) && !step.image;
+          return (
           <motion.div
             key={idx}
             initial={{ opacity: 0, y: 50 }}
@@ -38,24 +41,24 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel, onCta }) => {
           >
             {/* Step Content Card */}
             <div className={`md:w-1/2 w-full group`}>
-              <div className="relative p-8 lg:p-12 glass glass-hover rounded-[2rem] md:rounded-[2.5rem] text-right overflow-hidden">
+              <div className={`relative p-8 lg:p-12 ${split ? 'md:py-14 lg:py-16' : ''} glass glass-hover rounded-[2rem] md:rounded-[2.5rem] text-right overflow-hidden`}>
                 {/* Large Background Number */}
                 <span className="absolute -top-10 -left-10 text-[12rem] font-black text-white/[0.04] select-none italic">
                   0{idx + 1}
                 </span>
 
                 <div className="relative z-10">
-                  {step.visual ?? (
+                  {split ? null : step.visual ?? (
                     <div className="w-20 h-20 rounded-3xl icon-tile mb-8 transform group-hover:rotate-6 transition-transform duration-500">
                       {step.icon}
                     </div>
                   )}
 
-                  <h4 className="text-3xl lg:text-4xl font-black text-white mb-6 leading-tight group-hover:text-aqua transition-colors duration-500">
+                  <h4 className={`${split ? 'text-4xl lg:text-5xl' : 'text-3xl lg:text-4xl'} font-black text-white mb-6 leading-tight group-hover:text-aqua transition-colors duration-500`}>
                     {step.title}
                   </h4>
 
-                  <p className="text-xl text-white/65 font-medium leading-relaxed max-w-md mr-0 ml-auto">
+                  <p className={`${split ? 'text-2xl lg:text-[1.7rem] text-white/75' : 'text-xl text-white/65 max-w-md'} font-medium leading-relaxed mr-0 ml-auto`}>
                     {step.desc}
                   </p>
                 </div>
@@ -84,7 +87,12 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel, onCta }) => {
               )}
             </div>
 
-            {/* Image */}
+            {/* Illustration or image */}
+            {split ? (
+              <div className="md:w-1/2 w-full order-first md:order-none -mb-8 md:mb-0 [&>div]:mb-0 [&>div]:rounded-[2rem] [&>div]:shadow-2xl [&>div]:shadow-black/40">
+                {step.visual}
+              </div>
+            ) : (
             <div className="md:w-1/2 w-full mt-12 md:mt-0 p-4 md:p-0">
               <div className={`relative w-full ${step.imageAspect || 'aspect-video'} rounded-[3rem] overflow-hidden border border-aqua/25 shadow-2xl shadow-black/40 transition-all duration-500 bg-white/5 flex items-center justify-center`}>
                 {step.image ? (
@@ -101,8 +109,10 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel, onCta }) => {
                 )}
               </div>
             </div>
+            )}
           </motion.div>
-        ))}
+          );
+        })}
       </div>
 
       {priceLabel && (
