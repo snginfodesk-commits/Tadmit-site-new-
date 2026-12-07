@@ -5,7 +5,9 @@ import Hero from './components/Hero';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import CookieConsent from './components/CookieConsent';
-import { motion, AnimatePresence } from 'framer-motion';
+import ScrollProgress from './components/ScrollProgress';
+import MobileCtaBar from './components/MobileCtaBar';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
@@ -27,6 +29,8 @@ const TermsOfUse = lazy(() => import('./components/TermsOfUse'));
 const AccessibilityStatement = lazy(() => import('./components/AccessibilityStatement'));
 const CircularGallery = lazy(() => import('./components/CircularGallery'));
 const CountUp = lazy(() => import('./components/CountUp'));
+const ConsultModal = lazy(() => import('./components/ConsultModal'));
+const OtherPaths = lazy(() => import('./components/OtherPaths'));
 import {
   FileText, Download, MessageCircle, Phone, Mail, Play,
   CheckCircle, Shield, Briefcase, Users, History, Gem, Handshake,
@@ -45,6 +49,9 @@ const PAGE_TO_PATH: Record<string, string> = {
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState('home');
+  const [consultOpen, setConsultOpen] = useState(false);
+  const openConsult = useCallback(() => setConsultOpen(true), []);
+  const closeConsult = useCallback(() => setConsultOpen(false), []);
 
   // Core effect to reset scroll position on every page change
   useEffect(() => {
@@ -218,12 +225,13 @@ const App: React.FC = () => {
               title="ליווי אישי"
               subtitle="ליווי מקצועי מבוסס נתונים, מותאם אישית לצרכים ולתקציב שלך. אנחנו לא רק מוצאים נכס - אנחנו מוודאים שתרכוש נכון, במחיר נכון, עם מינימום סיכון."
               badge="המסלול האישי"
+              onConsult={openConsult}
             />
 
             <section className="py-24 bg-white">
               <div className="container mx-auto px-6 max-w-6xl">
                 <div className="text-center mb-16">
-                  <h2 className="text-4xl md:text-5xl font-black text-navy mb-4">התהליך שלנו - צעד אחרי צעד</h2>
+                  <h2 className="display text-4xl md:text-6xl text-ink mb-6">התהליך שלנו - צעד אחרי צעד</h2>
                   <div className="w-24 h-1.5 bg-gold mx-auto rounded-full" />
                 </div>
 
@@ -242,7 +250,7 @@ const App: React.FC = () => {
 
             <section className="py-24 bg-offwhite">
               <div className="container mx-auto px-6 max-w-6xl text-right">
-                <h2 className="text-4xl font-black text-navy mb-16 text-center">מה עוד מקבלים בליווי?</h2>
+                <h2 className="display text-4xl md:text-6xl text-ink mb-16 text-center">מה עוד מקבלים בליווי?</h2>
                 <div className="grid md:grid-cols-3 gap-8">
                   {[
                     { icon: <Search size={32} />, title: 'ניתוח שוק מעמיק', desc: 'בחינת מגמות, מחירי עסקאות ופוטנציאל עליית ערך לפי אזור.' },
@@ -289,6 +297,7 @@ const App: React.FC = () => {
               </div>
             </section>
 
+            <OtherPaths current="personal" navigateTo={navigateTo} />
             <section className="py-24 bg-white">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
@@ -304,10 +313,11 @@ const App: React.FC = () => {
               title="קבוצות רוכשים בלעדיות"
               subtitle="הכוח שלכם נמצא ביחד. קונים בהנחות משמעותיות ממחירי השוק."
               badge="כוח הקבוצה"
+              onConsult={openConsult}
             />
             <section className="py-24 bg-white">
               <div className="container mx-auto px-6 max-w-6xl text-right">
-                <h2 className="text-4xl md:text-5xl font-black text-navy text-center mb-16">תהליך קבוצת הרוכשים</h2>
+                <h2 className="display text-4xl md:text-6xl text-ink text-center mb-16">תהליך קבוצת הרוכשים</h2>
                 <Timeline
                   steps={[
                     { title: 'גיבוש הקבוצה', desc: 'איחוד משקיעים עם הון עצמי דומה ויעדים משותפים.', icon: <Users size={32} />, image: '/assets/group-formation.webp' },
@@ -316,9 +326,11 @@ const App: React.FC = () => {
                     { title: 'ליווי מלא עד קבלת מפתח', desc: 'פיקוח ובקרה לאורך כל חיי הפרויקט.', icon: <Building size={32} />, image: '/assets/key-handover.webp' }
                   ]}
                   priceLabel="דברו איתנו"
+                  onCta={openConsult}
                 />
               </div>
             </section>
+            <OtherPaths current="group" navigateTo={navigateTo} />
             <section className="py-24 bg-white">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
@@ -334,12 +346,13 @@ const App: React.FC = () => {
               title="מרכז הידע והערך"
               subtitle="אנחנו מאמינים בשקיפות ושיתוף ידע. כאן תמצאו את הכלים להפוך למשקיעים טובים יותר."
               badge="ערך מוסף"
+              onConsult={openConsult}
             />
             <section className="py-24 bg-offwhite">
               <div className="container mx-auto px-6 max-w-6xl text-right">
                 <div className="text-center mb-16">
                   <span className="text-gold font-black tracking-[0.4em] uppercase text-sm block mb-4">מדריכים להורדה חינמית</span>
-                  <h2 className="text-4xl md:text-5xl font-black text-navy mb-4">תוכן מקצועי שיעזור לכם להשקיע חכם יותר</h2>
+                  <h2 className="display text-4xl md:text-6xl text-ink mb-6">תוכן מקצועי שיעזור לכם להשקיע חכם יותר</h2>
                   <div className="w-24 h-1.5 bg-gold mx-auto rounded-full" />
                 </div>
 
@@ -444,6 +457,7 @@ const App: React.FC = () => {
               </div>
             </section>
             <FAQ />
+            <OtherPaths current="value" navigateTo={navigateTo} />
             <section className="py-24 bg-white">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
@@ -459,6 +473,7 @@ const App: React.FC = () => {
               title="מי אנחנו - צמד ברזל"
               subtitle="הערכים הצבאיים שלנו הם המצפן שמוביל אותנו בכל עסקה ועסקה."
               badge="הסיפור שלנו"
+              onConsult={openConsult}
             />
 
             {/* Our Story Section */}
@@ -499,7 +514,7 @@ const App: React.FC = () => {
             <section className="py-24 bg-offwhite">
               <div className="container mx-auto px-6 max-w-6xl text-right">
                 <div className="text-center mb-16">
-                  <h2 className="text-4xl md:text-5xl font-black text-navy mb-4">ערכי הליבה שלנו</h2>
+                  <h2 className="display text-4xl md:text-6xl text-ink mb-6">ערכי הליבה שלנו</h2>
                   <div className="w-24 h-1.5 bg-gold mx-auto rounded-full" />
                 </div>
 
@@ -571,11 +586,11 @@ const App: React.FC = () => {
       case 'home':
         return (
           <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <Hero navigateTo={navigateTo} />
+            <Hero navigateTo={navigateTo} onConsult={openConsult} />
             <MissionVision />
-            <Team />
             <Services navigateTo={navigateTo} />
             <Stats />
+            <Team />
             <MilitaryLectures />
             <Testimonials />
             <FAQ />
@@ -609,8 +624,10 @@ const App: React.FC = () => {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative antialiased selection:bg-gold selection:text-navy">
-      <Navbar onNavigate={navigateTo} currentPage={currentPage} />
+      <ScrollProgress />
+      <Navbar onNavigate={navigateTo} onConsult={openConsult} currentPage={currentPage} />
 
       <main>
         <Suspense fallback={<div className="min-h-screen bg-offwhite" />}>
@@ -622,11 +639,16 @@ const App: React.FC = () => {
 
       <Footer onNavigate={navigateTo} />
       <WhatsAppButton />
+      <MobileCtaBar onConsult={openConsult} />
+      <Suspense fallback={null}>
+        <ConsultModal open={consultOpen} onClose={closeConsult} />
+      </Suspense>
       <AccessibilityWidget />
       <CookieConsent onNavigate={navigateTo} />
       <Analytics />
       <SpeedInsights />
     </div>
+    </MotionConfig>
   );
 };
 

@@ -23,7 +23,7 @@ export interface NavLink {
 export interface ServiceItem {
   title: string;
   description: string;
-  iconType: 'home' | 'building';
+  iconType: 'home' | 'building' | 'book';
   bullets: string[];
   href: string; // Added href for direct navigation
 }

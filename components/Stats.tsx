@@ -12,14 +12,14 @@ const Stats: React.FC = () => {
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            className="text-gold font-black tracking-[0.2em] uppercase text-sm"
+            className="eyebrow"
           >
             הצלחה מוכחת בשטח
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-4xl lg:text-5xl font-black text-navy mt-4"
+            className="display text-4xl md:text-6xl lg:text-7xl text-ink mt-5"
           >
             המספרים שמאחורי הקרקע
           </motion.h2>

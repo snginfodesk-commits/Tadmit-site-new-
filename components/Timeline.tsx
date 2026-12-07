@@ -15,9 +15,10 @@ interface TimelineStep {
 interface TimelineProps {
   steps: TimelineStep[];
   priceLabel?: string;
+  onCta?: () => void;
 }
 
-const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
+const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel, onCta }) => {
   return (
     <div className="relative py-20 px-4 max-w-6xl mx-auto">
       {/* Background Decorative Grid for Architectural Feel */}
@@ -27,7 +28,7 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
       {/* Central Line with Gradient */}
       <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-gold/30 to-transparent -translate-x-1/2 hidden md:block" />
 
-      <div className="space-y-32 relative">
+      <div className="space-y-20 md:space-y-32 relative">
         {steps.map((step, idx) => (
           <motion.div
             key={idx}
@@ -40,7 +41,7 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
           >
             {/* Step Content Card */}
             <div className={`md:w-1/2 w-full group`}>
-              <div className="relative p-10 lg:p-14 bg-white/40 backdrop-blur-xl rounded-[4rem] border border-navy/5 shadow-[0_20px_50px_rgba(27,58,92,0.05)] group-hover:shadow-[0_40px_80px_rgba(212,175,55,0.15)] transition-all duration-700 text-right overflow-hidden">
+              <div className="relative p-10 lg:p-14 bg-white/40 backdrop-blur-xl rounded-[2.5rem] md:rounded-[3rem] border border-navy/5 shadow-[0_20px_50px_rgba(27,58,92,0.05)] group-hover:shadow-[0_40px_80px_rgba(212,175,55,0.15)] transition-all duration-700 text-right overflow-hidden">
                 {/* Large Background Number */}
                 <span className="absolute -top-10 -left-10 text-[12rem] font-black text-navy/[0.03] select-none italic">
                   0{idx + 1}
@@ -111,9 +112,9 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
           whileInView={{ scale: 1, opacity: 1 }}
           className="mt-40 text-center"
         >
-          <div className="inline-block relative p-1">
+          <button type="button" onClick={onCta} className="inline-block relative p-1 hover:scale-[1.03] active:scale-[0.99] transition-transform">
             <div className="absolute inset-0 bg-gold rounded-[4rem] blur-2xl opacity-20 animate-pulse" />
-            <div className="relative bg-navy text-white px-20 py-12 rounded-[3.5rem] border-2 border-gold/30 shadow-3xl overflow-hidden group">
+            <div className="relative bg-ink text-white px-10 md:px-20 py-10 md:py-12 rounded-[3.5rem] border-2 border-gold/30 shadow-3xl overflow-hidden group">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
               <p className="text-gold font-black uppercase tracking-[0.5em] text-xs mb-4">רוצים לשמוע עוד?</p>
               <p className="text-4xl md:text-6xl font-black tracking-tight">{priceLabel}</p>
@@ -123,7 +124,7 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
                 <div className="w-2 h-2 rounded-full bg-gold" />
               </div>
             </div>
-          </div>
+          </button>
         </motion.div>
       )}
     </div>

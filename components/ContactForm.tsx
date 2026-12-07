@@ -1,129 +1,33 @@
-
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send } from 'lucide-react';
-
-const N8N_WEBHOOK_URL = 'https://n8n.srv1270696.hstgr.cloud/webhook/594e4a2d-bc43-4f4d-9f5a-02f28afc9754';
-// The new CRM (ironteam-crm, Supabase): public write-only lead intake. Sent in
-// parallel with the old n8n flow, so nothing is lost while both run.
-const CRM_LEAD_URL = 'https://ironteam-crm.vercel.app/api/lead-create';
+import React from 'react';
+import LeadFields from './LeadFields';
+import WhatsAppIcon from './WhatsAppIcon';
+import { WHATSAPP_URL } from './lead';
 
 const ContactForm: React.FC = () => {
-  const [formData, setFormData] = useState({ name: '', phone: '' });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus('loading');
-    const crm = fetch(CRM_LEAD_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: formData.name, phone: formData.phone, source: 'אתר תדמית', page: 'contact' }),
-    }).catch(() => null);
-    try {
-      await fetch(N8N_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          timestamp: new Date().toISOString(),
-          source: 'ironteam.co.il',
-        }),
-      });
-      await crm;
-      setStatus('success');
-      setFormData({ name: '', phone: '' });
-    } catch {
-      setStatus('error');
-    }
-  };
-
   return (
-    <div className="rounded-[2.5rem] md:rounded-[4rem] overflow-hidden flex flex-col lg:flex-row-reverse shadow-3xl w-full max-w-6xl mx-auto bg-navy text-white">
+    <div className="rounded-[2rem] md:rounded-[3rem] overflow-hidden flex flex-col lg:flex-row-reverse shadow-2xl shadow-ink/20 w-full max-w-6xl mx-auto bg-ink text-white border border-white/5">
       {/* Info Side (Gold - Right side in RTL) */}
-      <div className="lg:w-1/3 p-8 md:p-12 lg:p-16 bg-gold flex flex-col justify-center text-right text-navy">
-        <h2 className="text-3xl lg:text-5xl font-black mb-8 lg:mb-10 leading-tight">בואו נבנה <br />עתיד יחד.</h2>
-        <div className="space-y-8 lg:space-y-12">
-          <a
-            href="https://wa.me/972548654555?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D"
-            className="flex items-center gap-5 justify-start hover:scale-105 transition-transform group"
-          >
-            <div className="text-right">
-              <p className="text-xs font-bold uppercase tracking-widest opacity-60 mb-1">וואטסאפ</p>
-              <p className="font-black text-2xl group-hover:text-navy/80 transition-colors">דברו איתנו ישירות</p>
-            </div>
-            <div className="w-16 h-16 bg-[#25D366] text-white rounded-2xl flex items-center justify-center shadow-lg shadow-[#25D366]/20">
-              <svg viewBox="0 0 24 24" fill="currentColor" style={{width:'2rem',height:'2rem'}}>
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.544 5.876L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.5-5.19-1.37l-.37-.22-3.73.9.94-3.63-.24-.38A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-            </svg>
-            </div>
-          </a>
-        </div>
+      <div className="lg:w-2/5 p-8 md:p-12 lg:p-14 bg-gold flex flex-col justify-center text-right text-ink">
+        <h2 className="display text-5xl lg:text-6xl mb-8 lg:mb-12">בואו נבנה <br />עתיד יחד.</h2>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-5 justify-start hover:-translate-y-0.5 transition-transform group bg-ink/5 hover:bg-ink/10 rounded-2xl p-4"
+        >
+          <div className="w-14 h-14 shrink-0 bg-[#25D366] text-white rounded-2xl flex items-center justify-center shadow-lg shadow-[#25D366]/20">
+            <WhatsAppIcon size={30} />
+          </div>
+          <div className="text-right">
+            <p className="text-xs font-bold tracking-widest opacity-60 mb-1">וואטסאפ</p>
+            <p className="font-black text-2xl">דברו איתנו ישירות</p>
+          </div>
+        </a>
       </div>
 
-      {/* Form Side (Navy - Left side in RTL) */}
-      <div className="lg:w-2/3 p-8 md:p-12 lg:p-20 flex flex-col justify-center">
-        {status === 'success' ? (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="h-full flex flex-col items-center justify-center text-center space-y-6"
-          >
-            <div className="w-24 h-24 bg-gold/20 rounded-full flex items-center justify-center text-gold">
-              <Send size={48} />
-            </div>
-            <h3 className="text-3xl font-black text-white">הפרטים נשלחו בהצלחה!</h3>
-            <p className="text-white/60 text-lg">נציג מצמד ברזל יחזור אליך בהקדם.</p>
-            <button
-              onClick={() => setStatus('idle')}
-              className="text-gold font-black underline underline-offset-8"
-            >
-              שליחת פנייה נוספת
-            </button>
-          </motion.div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-6 md:space-y-10 text-right">
-            <div className="grid md:grid-cols-2 gap-6 md:gap-10">
-              <div className="space-y-4">
-                <label className="text-white font-black text-sm uppercase tracking-wider block">שם מלא</label>
-                <input
-                  required
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-white/5 border-2 border-white/10 rounded-2xl py-5 px-8 text-white focus:border-gold outline-none transition-all text-right text-lg"
-                  placeholder="הכנס שם מלא"
-                />
-              </div>
-              <div className="space-y-4">
-                <label className="text-white font-black text-sm uppercase tracking-wider block">טלפון</label>
-                <input
-                  required
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full bg-white/5 border-2 border-white/10 rounded-2xl py-5 px-8 text-white focus:border-gold outline-none transition-all text-right text-lg"
-                  placeholder="050-0000000"
-                />
-              </div>
-            </div>
-
-
-            {status === 'error' && (
-              <p className="text-red-400 text-sm text-center">שגיאה בשליחה. אנא נסה שוב או צור קשר בטלפון.</p>
-            )}
-
-            <button
-              disabled={status === 'loading'}
-              className="w-full bg-gold text-navy py-4 md:py-6 rounded-2xl font-black text-xl md:text-2xl flex items-center justify-center gap-4 hover:brightness-105 active:scale-[0.98] transition-all disabled:opacity-50 shadow-xl shadow-gold/10 mt-6 md:mt-10"
-            >
-              {status === 'loading' ? 'שולח...' : 'שילחו לי פרטים עכשיו'}
-              <Send size={26} />
-            </button>
-          </form>
-        )}
+      {/* Form Side */}
+      <div className="lg:w-3/5 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+        <LeadFields idPrefix="contact" />
       </div>
     </div>
   );
