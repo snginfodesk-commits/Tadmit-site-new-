@@ -38,6 +38,10 @@ const PresentationVisual = lazy(() => StepVisuals().then((m) => ({ default: m.Pr
 const NegotiationVisual = lazy(() => StepVisuals().then((m) => ({ default: m.NegotiationVisual })));
 const ProsVisual = lazy(() => StepVisuals().then((m) => ({ default: m.ProsVisual })));
 const ContractVisual = lazy(() => StepVisuals().then((m) => ({ default: m.ContractVisual })));
+const GroupFormationVisual = lazy(() => StepVisuals().then((m) => ({ default: m.GroupFormationVisual })));
+const PresaleVisual = lazy(() => StepVisuals().then((m) => ({ default: m.PresaleVisual })));
+const BuyingPowerVisual = lazy(() => StepVisuals().then((m) => ({ default: m.BuyingPowerVisual })));
+const HandoverVisual = lazy(() => StepVisuals().then((m) => ({ default: m.HandoverVisual })));
 const ConsultModal = lazy(() => import('./components/ConsultModal'));
 const OtherPaths = lazy(() => import('./components/OtherPaths'));
 import {
@@ -329,10 +333,10 @@ const App: React.FC = () => {
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white text-center mb-16">תהליך קבוצת הרוכשים</h2>
                 <Timeline
                   steps={[
-                    { title: 'גיבוש הקבוצה', desc: 'איחוד משקיעים עם הון עצמי דומה ויעדים משותפים.', icon: <Users size={32} />, image: '/assets/group-formation.webp' },
-                    { title: 'איתור פרויקט פרי-סייל', desc: 'מציאת יזם המעוניין למכור כמות יחידות בהנחה.', icon: <Search size={32} />, image: '/assets/presale.webp' },
-                    { title: 'מינוף כוח הקנייה', desc: 'ניהול מו״מ קבוצתי להשגת מחיר חסר תקדים.', icon: <Briefcase size={32} />, image: '/assets/buying-power.webp' },
-                    { title: 'ליווי מלא עד קבלת מפתח', desc: 'פיקוח ובקרה לאורך כל חיי הפרויקט.', icon: <Building size={32} />, image: '/assets/key-handover.webp' }
+                    { title: 'גיבוש הקבוצה', desc: 'איחוד משקיעים עם הון עצמי דומה ויעדים משותפים.', icon: <Users size={32} />, visual: <GroupFormationVisual />, image: '/assets/group-formation.webp' },
+                    { title: 'איתור פרויקט פרי-סייל', desc: 'מציאת יזם המעוניין למכור כמות יחידות בהנחה.', icon: <Search size={32} />, visual: <PresaleVisual />, image: '/assets/presale.webp' },
+                    { title: 'מינוף כוח הקנייה', desc: 'ניהול מו״מ קבוצתי להשגת מחיר חסר תקדים.', icon: <Briefcase size={32} />, visual: <BuyingPowerVisual />, image: '/assets/buying-power.webp' },
+                    { title: 'ליווי מלא עד קבלת מפתח', desc: 'פיקוח ובקרה לאורך כל חיי הפרויקט.', icon: <Building size={32} />, visual: <HandoverVisual />, image: '/assets/key-handover.webp' }
                   ]}
                   priceLabel="דברו איתנו"
                   onCta={openConsult}
