@@ -1,6 +1,5 @@
 import React from 'react';
 import { Send, ShieldCheck, ArrowDown } from 'lucide-react';
-import { STATS } from '../constants';
 import WhatsAppIcon from './WhatsAppIcon';
 import { WHATSAPP_COMMUNITY_URL } from './lead';
 
@@ -14,9 +13,9 @@ const VALUES = ['שקיפות', 'מקצוענות', 'רווחיות'];
 const Hero: React.FC<HeroProps> = ({ onConsult }) => {
   return (
     <section id="home" className="relative text-white overflow-hidden">
-      <div className="container mx-auto px-5 md:px-10 relative z-10 pt-28 md:pt-36 pb-14 md:pb-20 lg:min-h-[92vh] grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="container mx-auto px-5 md:px-10 relative z-10 pt-28 md:pt-36 pb-14 md:pb-20 lg:min-h-[92vh] flex items-center">
         {/* Text */}
-        <div className="lg:col-span-7 text-right animate-[fadeInUp_0.8s_ease-out_both]">
+        <div className="w-full lg:w-[62%] text-right animate-[fadeInUp_0.8s_ease-out_both]">
           <div className="pill mb-7">
             <ShieldCheck size={16} />
             <span>שקיפות, מקצוענות, רווחיות</span>
@@ -47,28 +46,6 @@ const Hero: React.FC<HeroProps> = ({ onConsult }) => {
               <WhatsAppIcon size={20} />
               קהילת הווצאפ
             </a>
-          </div>
-        </div>
-
-        {/* Photo */}
-        <div className="lg:col-span-5 relative animate-[fadeIn_1s_ease-out_0.2s_both]">
-          <div className="absolute -inset-3 md:-inset-4 border border-aqua/30 rounded-[2.25rem] rotate-2 pointer-events-none" />
-          <div className="relative rounded-[2rem] overflow-hidden aspect-[4/3] lg:aspect-square shadow-2xl shadow-black/50">
-            <img
-              src="/assets/hero.webp"
-              alt="צמד ברזל - ליווי נדלן"
-              fetchPriority="high"
-              className="w-full h-full object-cover object-[50%_70%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-            <div className="absolute bottom-0 inset-x-0 p-5 md:p-6 grid grid-cols-2 gap-3">
-              {[STATS[1], STATS[0]].map((s) => (
-                <div key={s.label} className="glass-soft rounded-2xl px-4 py-3 text-right">
-                  <div className="font-inter font-bold text-3xl md:text-4xl text-gold leading-none">{s.value}{s.suffix}</div>
-                  <div className="text-white/80 font-bold text-sm mt-1.5">{s.label}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>

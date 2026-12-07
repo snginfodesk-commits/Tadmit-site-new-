@@ -69,7 +69,7 @@ const FAQ: React.FC = () => {
                 transition={{ delay: idx * 0.06 }}
                 className="rounded-2xl overflow-hidden"
                 style={{
-                  background: isOpen ? 'linear-gradient(135deg, rgba(0,180,216,0.16), rgba(13,27,42,0.9))' : 'rgba(13,27,42,0.55)',
+                  background: isOpen ? 'linear-gradient(135deg, rgba(0,180,216,0.16), rgba(13,27,42,0.95)), rgba(10,22,40,0.9)' : 'rgba(13,27,42,0.82)',
                   border: isOpen ? '1px solid rgba(0,180,216,0.45)' : '1px solid rgba(255,255,255,0.08)',
                   boxShadow: isOpen ? '0 8px 28px rgba(0,180,216,0.14)' : 'none',
                   transition: 'background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease'

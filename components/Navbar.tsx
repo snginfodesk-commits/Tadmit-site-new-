@@ -58,7 +58,13 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, onConsult, currentPage }) =
         <div className="container mx-auto px-5 md:px-10 flex items-center justify-between gap-6">
           {/* Logo */}
           <a href="#home" onClick={(e) => handleLinkClick(e, 'home')} className="flex items-center group shrink-0" aria-label="צמד ברזל - בית">
-            <Logo className="w-14 h-14 md:w-16 md:h-16 group-hover:scale-105 transition-transform" />
+            <span className="flex items-center gap-3 group-hover:scale-[1.03] transition-transform">
+              <Logo variant="mark" className="h-11 md:h-12" />
+              <span className="text-right leading-none">
+                <span className="block font-black text-white text-xl md:text-2xl tracking-tight">צמד ברזל</span>
+                <span className="block text-white/60 text-[0.7rem] md:text-xs font-medium mt-1">בונים ביטחון כלכלי</span>
+              </span>
+            </span>
           </a>
 
           {/* Nav Links */}
@@ -121,7 +127,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, onConsult, currentPage }) =
             className="fixed inset-0 bg-ink z-[110] flex flex-col p-6 overflow-y-auto"
           >
             <div className="flex justify-between items-center mb-8">
-              <Logo className="w-14 h-14" />
+              <Logo className="h-20" />
               <button onClick={() => setMobileMenuOpen(false)} aria-label="סגור תפריט" className="text-white w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10">
                 <X size={26} />
               </button>
