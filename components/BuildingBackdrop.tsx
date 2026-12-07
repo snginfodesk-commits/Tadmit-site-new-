@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, useScroll, useSpring, useTransform, MotionValue } from 'framer-motion';
 
 // A construction site that progresses as the visitor scrolls the page:
@@ -182,8 +182,12 @@ const Excavator: React.FC<{ swing: MotionValue<number>; dig: MotionValue<number>
 );
 
 const BuildingBackdrop: React.FC = () => {
+  // Phones get a lighter scene: the main tower only, and no spring smoothing (touch scroll is already smooth)
+  const [light] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches);
   const { scrollYProgress } = useScroll();
-  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
+  const p = light ? scrollYProgress : smooth;
+  const towers = light ? [MAIN] : TOWERS;
 
   // Tower crane rides above the main tower, then leaves once the roof is on
   const craneY = useTransform(p, [MAIN.from, MAIN.to], [GROUND - MAIN_TOP - FLOOR_H * 2, 0]);
@@ -207,9 +211,9 @@ const BuildingBackdrop: React.FC = () => {
   return (
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
       {/* Glows + blueprint grid, as in the map section */}
-      <div className="absolute -top-40 right-0 w-[700px] h-[700px] rounded-full bg-aqua/[0.08] blur-[160px]" />
-      <div className="absolute -bottom-40 left-0 w-[600px] h-[600px] rounded-full bg-gold/[0.08] blur-[140px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-[#023e8a]/10 blur-[200px]" />
+      <div className="absolute -top-72 -right-40 rounded-full pointer-events-none" style={{ width: 1000, height: 1000, background: 'radial-gradient(closest-side, rgba(0,180,216,0.10), transparent)' }} />
+      <div className="absolute -bottom-72 -left-40 rounded-full pointer-events-none" style={{ width: 900, height: 900, background: 'radial-gradient(closest-side, rgba(212,175,55,0.10), transparent)' }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none" style={{ width: 1200, height: 1200, background: 'radial-gradient(closest-side, rgba(2,62,138,0.14), transparent)' }} />
       <div
         className="absolute inset-0 opacity-[0.035]"
         style={{
@@ -221,7 +225,7 @@ const BuildingBackdrop: React.FC = () => {
       <svg
         viewBox="0 0 400 1000"
         preserveAspectRatio="xMinYMax meet"
-        style={{ overflow: 'visible' }}
+        style={{ overflow: 'visible', transform: 'translateZ(0)' }}
         className="absolute left-0 bottom-[4.75rem] md:bottom-0 h-[78vh] md:h-[94vh] w-auto opacity-[0.38] lg:opacity-90"
       >
         <defs>
@@ -247,13 +251,13 @@ const BuildingBackdrop: React.FC = () => {
 
         {/* The plan: dashed outline of what is about to be built */}
         <g fill="none" stroke={AQUA} strokeOpacity="0.3" strokeWidth="1" strokeDasharray="5 7">
-          {TOWERS.map((t, i) => (
+          {towers.map((t, i) => (
             <rect key={i} x={t.x} y={GROUND - t.floors * FLOOR_H} width={t.w} height={t.floors * FLOOR_H} />
           ))}
         </g>
 
         {/* Floors */}
-        {TOWERS.map((t, ti) =>
+        {towers.map((t, ti) =>
           Array.from({ length: t.floors }).map((_, f) => <Floor key={`${ti}-${f}`} p={p} tower={t} ti={ti} f={f} />)
         )}
 

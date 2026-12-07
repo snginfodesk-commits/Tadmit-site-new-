@@ -84,9 +84,9 @@ const IsraeliMap: React.FC = () => {
     <section className="py-16 md:py-28 bg-gradient-to-b from-[#0a1628] via-[#0d1b2a] to-[#0a1628] overflow-hidden relative">
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 right-0 w-[700px] h-[700px] rounded-full bg-[#00b4d8]/8 blur-[160px]" />
-        <div className="absolute -bottom-40 left-0 w-[600px] h-[600px] rounded-full bg-gold/8 blur-[140px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-[#023e8a]/10 blur-[200px]" />
+        <div className="absolute -top-72 -right-40 rounded-full pointer-events-none" style={{ width: 1000, height: 1000, background: 'radial-gradient(closest-side, rgba(0,180,216,0.10), transparent)' }} />
+        <div className="absolute -bottom-72 -left-40 rounded-full pointer-events-none" style={{ width: 900, height: 900, background: 'radial-gradient(closest-side, rgba(212,175,55,0.10), transparent)' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none" style={{ width: 1200, height: 1200, background: 'radial-gradient(closest-side, rgba(2,62,138,0.14), transparent)' }} />
         <div className="absolute inset-0 opacity-[0.03]"
           style={{
             backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)',

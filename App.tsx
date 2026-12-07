@@ -284,8 +284,8 @@ const App: React.FC = () => {
             </section>
 
             <section className="py-16 md:py-24 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-gold/5 blur-[140px] rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-              <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gold/5 blur-[160px] rounded-full translate-x-1/3 translate-y-1/3 pointer-events-none" />
+              <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none" style={{ width: 800, height: 800, background: 'radial-gradient(closest-side, rgba(212,175,55,0.07), transparent)' }} />
+              <div className="absolute bottom-0 right-0 translate-x-1/3 translate-y-1/3 rounded-full pointer-events-none" style={{ width: 900, height: 900, background: 'radial-gradient(closest-side, rgba(212,175,55,0.07), transparent)' }} />
               <div className="container mx-auto px-6 max-w-6xl relative z-10">
                 <div className="text-center mb-16">
                   <motion.span
