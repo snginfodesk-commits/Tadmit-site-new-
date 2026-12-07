@@ -6,6 +6,7 @@ interface TimelineStep {
   title: string;
   desc: string;
   icon: React.ReactNode;
+  visual?: React.ReactNode;
   image?: string;
   imageAspect?: string;
   imageContain?: boolean;
@@ -44,9 +45,11 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel, onCta }) => {
                 </span>
 
                 <div className="relative z-10">
-                  <div className="w-20 h-20 rounded-3xl icon-tile mb-8 transform group-hover:rotate-6 transition-transform duration-500">
-                    {step.icon}
-                  </div>
+                  {step.visual ?? (
+                    <div className="w-20 h-20 rounded-3xl icon-tile mb-8 transform group-hover:rotate-6 transition-transform duration-500">
+                      {step.icon}
+                    </div>
+                  )}
 
                   <h4 className="text-3xl lg:text-4xl font-black text-white mb-6 leading-tight group-hover:text-aqua transition-colors duration-500">
                     {step.title}
