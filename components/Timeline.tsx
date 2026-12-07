@@ -6,6 +6,7 @@ interface TimelineStep {
   title: string;
   desc: string;
   icon: React.ReactNode;
+  visual?: React.ReactNode;
   image?: string;
   imageAspect?: string;
   imageContain?: boolean;
@@ -15,20 +16,20 @@ interface TimelineStep {
 interface TimelineProps {
   steps: TimelineStep[];
   priceLabel?: string;
+  onCta?: () => void;
 }
 
-const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
+const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel, onCta }) => {
   return (
     <div className="relative py-20 px-4 max-w-6xl mx-auto">
-      {/* Background Decorative Grid for Architectural Feel */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage: 'linear-gradient(#1B3A5C 1px, transparent 1px), linear-gradient(90deg, #1B3A5C 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-
       {/* Central Line with Gradient */}
-      <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-gold/30 to-transparent -translate-x-1/2 hidden md:block" />
+      <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-aqua/40 to-transparent -translate-x-1/2 hidden md:block" />
 
-      <div className="space-y-32 relative">
-        {steps.map((step, idx) => (
+      <div className="space-y-20 md:space-y-32 relative">
+        {steps.map((step, idx) => {
+          // A step with an illustration and no photo: the illustration takes the photo's side, enlarged.
+          const split = Boolean(step.visual) && !step.image;
+          return (
           <motion.div
             key={idx}
             initial={{ opacity: 0, y: 50 }}
@@ -40,22 +41,24 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
           >
             {/* Step Content Card */}
             <div className={`md:w-1/2 w-full group`}>
-              <div className="relative p-10 lg:p-14 bg-white/40 backdrop-blur-xl rounded-[4rem] border border-navy/5 shadow-[0_20px_50px_rgba(27,58,92,0.05)] group-hover:shadow-[0_40px_80px_rgba(212,175,55,0.15)] transition-all duration-700 text-right overflow-hidden">
+              <div className={`relative p-8 lg:p-12 ${split ? 'md:py-14 lg:py-16' : ''} glass glass-hover rounded-[2rem] md:rounded-[2.5rem] text-right overflow-hidden`}>
                 {/* Large Background Number */}
-                <span className="absolute -top-10 -left-10 text-[12rem] font-black text-navy/[0.03] select-none italic">
+                <span className="absolute -top-10 -left-10 text-[12rem] font-black text-white/[0.04] select-none italic">
                   0{idx + 1}
                 </span>
 
                 <div className="relative z-10">
-                  <div className="w-20 h-20 bg-navy text-gold rounded-3xl flex items-center justify-center mb-8 transform group-hover:rotate-6 transition-transform duration-500 shadow-xl shadow-navy/20">
-                    {step.icon}
-                  </div>
+                  {split ? null : step.visual ?? (
+                    <div className="w-20 h-20 rounded-3xl icon-tile mb-8 transform group-hover:rotate-6 transition-transform duration-500">
+                      {step.icon}
+                    </div>
+                  )}
 
-                  <h4 className="text-3xl lg:text-4xl font-black text-navy mb-6 leading-tight group-hover:text-gold transition-colors duration-500">
+                  <h4 className={`${split ? 'text-4xl lg:text-5xl' : 'text-3xl lg:text-4xl'} font-black text-white mb-6 leading-tight group-hover:text-aqua transition-colors duration-500`}>
                     {step.title}
                   </h4>
 
-                  <p className="text-xl text-navy/70 font-medium leading-relaxed max-w-md mr-0 ml-auto">
+                  <p className={`${split ? 'text-2xl lg:text-[1.7rem] text-white/75' : 'text-xl text-white/65 max-w-md'} font-medium leading-relaxed mr-0 ml-auto`}>
                     {step.desc}
                   </p>
                 </div>
@@ -67,8 +70,8 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
 
             {/* Step Central Marker */}
             <div className="relative z-20 flex-shrink-0">
-              <div className="w-20 h-20 bg-white rounded-full border-2 border-navy/5 shadow-2xl flex items-center justify-center p-2">
-                <div className="w-full h-full bg-navy rounded-full border-4 border-gold/20 flex items-center justify-center text-gold font-black text-2xl relative overflow-hidden group-hover:border-gold transition-colors duration-500">
+              <div className="w-20 h-20 bg-ink rounded-full border border-aqua/30 shadow-2xl flex items-center justify-center p-2">
+                <div className="w-full h-full bg-[#0d1b2a] rounded-full border-4 border-gold/30 flex items-center justify-center text-gold font-black text-2xl relative overflow-hidden group-hover:border-gold transition-colors duration-500">
                   {idx + 1}
                   <motion.div
                     animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0, 0.2] }}
@@ -80,13 +83,18 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
 
               {/* Connector Path for Mobile (Vertical) */}
               {idx !== steps.length - 1 && (
-                <div className="absolute top-full left-1/2 w-0.5 h-32 bg-gold/20 -translate-x-1/2 md:hidden" />
+                <div className="absolute top-full left-1/2 w-0.5 h-32 bg-aqua/30 -translate-x-1/2 md:hidden" />
               )}
             </div>
 
-            {/* Image */}
+            {/* Illustration or image */}
+            {split ? (
+              <div className="md:w-1/2 w-full order-first md:order-none -mb-8 md:mb-0 [&>div]:mb-0 [&>div]:rounded-[2rem] [&>div]:shadow-2xl [&>div]:shadow-black/40">
+                {step.visual}
+              </div>
+            ) : (
             <div className="md:w-1/2 w-full mt-12 md:mt-0 p-4 md:p-0">
-              <div className={`relative w-full ${step.imageAspect || 'aspect-video'} rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl group-hover:shadow-gold/20 transition-all duration-500 bg-navy/5 flex items-center justify-center`}>
+              <div className={`relative w-full ${step.imageAspect || 'aspect-video'} rounded-[3rem] overflow-hidden border border-aqua/25 shadow-2xl shadow-black/40 transition-all duration-500 bg-white/5 flex items-center justify-center`}>
                 {step.image ? (
                   <img src={step.image} alt={step.title} loading="lazy" className={step.imageClass ?? (step.imageContain ? "w-full h-full object-contain" : "w-full h-full object-cover")} />
                 ) : (
@@ -101,8 +109,10 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
                 )}
               </div>
             </div>
+            )}
           </motion.div>
-        ))}
+          );
+        })}
       </div>
 
       {priceLabel && (
@@ -111,9 +121,9 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
           whileInView={{ scale: 1, opacity: 1 }}
           className="mt-40 text-center"
         >
-          <div className="inline-block relative p-1">
+          <button type="button" onClick={onCta} className="inline-block relative p-1 hover:scale-[1.03] active:scale-[0.99] transition-transform">
             <div className="absolute inset-0 bg-gold rounded-[4rem] blur-2xl opacity-20 animate-pulse" />
-            <div className="relative bg-navy text-white px-20 py-12 rounded-[3.5rem] border-2 border-gold/30 shadow-3xl overflow-hidden group">
+            <div className="relative glass text-white px-10 md:px-20 py-10 md:py-12 rounded-[3rem] shadow-3xl overflow-hidden group">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
               <p className="text-gold font-black uppercase tracking-[0.5em] text-xs mb-4">רוצים לשמוע עוד?</p>
               <p className="text-4xl md:text-6xl font-black tracking-tight">{priceLabel}</p>
@@ -123,7 +133,7 @@ const Timeline: React.FC<TimelineProps> = ({ steps, priceLabel }) => {
                 <div className="w-2 h-2 rounded-full bg-gold" />
               </div>
             </div>
-          </div>
+          </button>
         </motion.div>
       )}
     </div>

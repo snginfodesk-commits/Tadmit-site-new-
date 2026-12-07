@@ -10,7 +10,7 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="bg-navy pt-16 md:pt-24 pb-8 md:pb-12 text-white border-t border-white/5">
+    <footer className="relative z-10 bg-[#07101d]/90 pt-16 md:pt-24 pb-28 md:pb-12 text-white border-t border-aqua/15">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 mb-12 md:mb-20 text-right">
           {/* Column 1: Brand */}
@@ -19,7 +19,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               מביאים שקיפות, אמינות וביטחון לשוק הנדל"ן הישראלי. ליווי מקצועי של קצינים לשעבר אל עבר ההצלחה הכלכלית שלכם.
             </p>
             <div className="flex gap-4 justify-end items-center">
-              <Logo className="w-16 h-16 md:w-28 md:h-28" />
+              <Logo className="h-28 md:h-36" />
               <a href="https://www.instagram.com/ironteam_realestate/profilecard/?igsh=MThsYXVmMWluMWw5bA==" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-gold hover:text-navy hover:border-gold transition-all">
                 <Instagram size={19} />
               </a>

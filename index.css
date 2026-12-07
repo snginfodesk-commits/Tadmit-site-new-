@@ -4,6 +4,8 @@
 
 body {
   font-family: "Heebo", sans-serif;
+  background: #0a1628;
+  color: #fff;
   overflow-x: hidden;
 }
 
@@ -23,10 +25,10 @@ p, li, button, span {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #0A1628;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1B3A5C;
+  background: #D4AF37;
   border-radius: 4px;
 }
 
@@ -61,4 +63,83 @@ html.a11y-links a { text-decoration: underline !important; }
 html.a11y-stop *, html.a11y-stop *::before, html.a11y-stop *::after {
   animation-play-state: paused !important;
   transition: none !important;
+}
+
+/* ---- 2026 redesign: display type, marquee, reveal helpers ---- */
+.display {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.eyebrow {
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  color: #D4AF37;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+  will-change: transform;
+}
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+:focus-visible {
+  outline: 3px solid #D4AF37;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .animate-marquee { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Unified "map section" look: glass cards, aqua-to-gold accents ---- */
+.glass {
+  background: linear-gradient(135deg, rgba(0,180,216,0.10), rgba(255,255,255,0.03)), rgba(10,22,40,0.78);
+  border: 1px solid rgba(0,180,216,0.16);
+}
+.glass-soft {
+  background: rgba(13,27,42,0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+@media (min-width: 768px) {
+  .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .glass-soft { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+.glass-hover { transition: transform .4s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease; }
+.glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,180,216,0.45);
+  box-shadow: 0 16px 40px rgba(0,180,216,0.12);
+}
+.grad-text {
+  background: linear-gradient(to right, #00b4d8, #48cae4, #D4AF37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-bar { background: linear-gradient(90deg, #00b4d8, #D4AF37); }
+.pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem 1.25rem; border-radius: 9999px;
+  color: #00b4d8; font-weight: 900; letter-spacing: .3em; font-size: .75rem;
+  background: linear-gradient(135deg, rgba(0,180,216,0.15), rgba(212,175,55,0.10));
+  border: 1px solid rgba(0,180,216,0.2);
+}
+.icon-tile {
+  display: flex; align-items: center; justify-content: center;
+  color: #00b4d8;
+  background: rgba(0,180,216,0.10);
+  border: 1px solid rgba(0,180,216,0.22);
 }

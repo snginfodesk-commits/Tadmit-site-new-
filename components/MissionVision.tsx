@@ -1,50 +1,45 @@
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ShieldCheck } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ShieldCheck, Quote } from 'lucide-react';
+// Each paragraph "lights up" as it reaches the reading zone.
+const ScrollParagraph: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.92', 'start 0.5'] });
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.25, 1]);
+  return (
+    <motion.p ref={ref} style={{ opacity }}>
+      {children}
+    </motion.p>
+  );
+};
+
+const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <strong className="grad-text font-black">{children}</strong>
+);
 
 const MissionVision: React.FC = () => {
   return (
-    <section id="vision" className="py-32 bg-white relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="container mx-auto px-6 lg:px-12 relative z-10">
-        <div className="max-w-5xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center"
-          >
-            <div className="w-20 h-20 bg-gold/10 text-gold rounded-full flex items-center justify-center mb-8">
-              <ShieldCheck size={48} />
-            </div>
-            <h2 className="text-4xl md:text-6xl font-black text-navy mb-8 leading-tight">החזון שלנו</h2>
-            <div className="w-24 h-2 bg-gold mb-12 rounded-full" />
+    <section id="vision" className="py-20 md:py-32 relative">
+      <div className="container mx-auto px-5 md:px-10 relative z-10">
+        <div className="flex justify-center mb-6">
+          <div className="w-16 h-16 rounded-2xl icon-tile">
+            <ShieldCheck size={34} />
+          </div>
+        </div>
+        <SectionHeader title="החזון" highlight="שלנו" />
 
-            <div className="relative px-4 md:px-12">
-              <Quote
-                size={80}
-                className="text-gold/25 absolute -top-6 right-0 md:-right-4 rotate-180"
-                strokeWidth={1}
-              />
-              <div className="text-lg md:text-[1.95rem] text-navy leading-relaxed md:leading-loose font-medium italic space-y-6">
-                <p>
-                  החזון שלנו הוא להוביל מהפכה של <strong className="text-gold font-semibold not-italic">יושרה</strong> בשוק הנדל"ן הישראלי ולהגדיר מחדש את משמעות <strong className="text-gold font-semibold not-italic">הנאמנות ללקוח</strong>.
-                </p>
-                <p>
-                  אנו מחויבים להעניק ליווי אסטרטגי <strong className="text-gold font-semibold not-italic">אובייקטיבי, שקוף ומבוסס נתונים</strong> המהווה מגן מקצועי עבור המשקיע ומציב את <strong className="text-gold font-semibold not-italic">האינטרס שלו מעל הכל</strong>.
-                </p>
-                <p>
-                  אנחנו כאן כדי להפוך את הדרך ל<strong className="text-gold font-semibold not-italic">חופש כלכלי</strong> לתהליך בטוח ומשנה חיים המאפשר לכל לקוח לצמוח בראש שקט לעבר העתיד שתמיד שאף אליו.
-                </p>
-              </div>
-              <Quote
-                size={80}
-                className="text-gold/25 absolute -bottom-6 left-0 md:-left-4"
-                strokeWidth={1}
-              />
-            </div>
-          </motion.div>
+        <div className="glass rounded-[2rem] md:rounded-[2.5rem] p-7 md:p-14 max-w-5xl mx-auto text-right text-xl md:text-[1.9rem] text-white leading-[1.6] md:leading-[1.55] font-medium space-y-8 md:space-y-12">
+          <ScrollParagraph>
+            החזון שלנו הוא להוביל מהפכה של <Hi>יושרה</Hi> בשוק הנדל"ן הישראלי ולהגדיר מחדש את משמעות <Hi>הנאמנות ללקוח</Hi>.
+          </ScrollParagraph>
+          <ScrollParagraph>
+            אנו מחויבים להעניק ליווי אסטרטגי <Hi>אובייקטיבי, שקוף ומבוסס נתונים</Hi> המהווה מגן מקצועי עבור המשקיע ומציב את <Hi>האינטרס שלו מעל הכל</Hi>.
+          </ScrollParagraph>
+          <ScrollParagraph>
+            אנחנו כאן כדי להפוך את הדרך ל<Hi>חופש כלכלי</Hi> לתהליך בטוח ומשנה חיים המאפשר לכל לקוח לצמוח בראש שקט לעבר העתיד שתמיד שאף אליו.
+          </ScrollParagraph>
         </div>
       </div>
     </section>
