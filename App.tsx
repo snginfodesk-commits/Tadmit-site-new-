@@ -250,12 +250,12 @@ const App: React.FC = () => {
 
                 <Timeline
                   steps={[
-                    { title: 'אפיון אישי וניסוח תכנית עסקית', desc: 'מנתחים יחד את הצרכים, התקציב והיעדים כדי לבנות תכנית מותאמת אישית לרכישה חכמה.', icon: <Target size={32} />, visual: <MeetingVisual />, image: '/assets/personal-service.webp', imageAspect: 'aspect-[9/16] !w-[56.25%] mx-auto' },
-                    { title: 'חקר שוק', desc: 'מבצעים ניתוח אזורים, מחירים והשוואות כדי לזהות את ההזדמנויות המושלמות עבורכם.', icon: <Search size={32} />, visual: <ResearchVisual />, image: '/assets/market-research.webp', imageAspect: 'aspect-[9/16] !w-[56.25%] mx-auto' },
-                    { title: 'הצגת עסקה', desc: 'מציגים רק את הנכסים הרלוונטיים, עם נתונים ברורים ומדויקים ותמונה מלאה.', icon: <Building size={32} />, visual: <PresentationVisual />, image: '/assets/deal-presentation.webp', imageAspect: 'aspect-[11/16] !w-[68%] mx-auto' },
-                    { title: 'משא ומתן', desc: 'מנהלים עבורכם מו"מ מקצועי להשגת מחיר ותנאים מיטביים בעסקה.', icon: <Handshake size={32} />, visual: <NegotiationVisual />, image: '/assets/negotiation.webp' },
-                    { title: 'מעורבות אנשי מקצוע ובדיקות חיוניות', desc: 'מכניסים לעבודה את כל אנשי המקצוע הרלוונטים בשביל לוודא שהנכס תקין בצורה מלאה.', icon: <ShieldCheck size={32} />, visual: <ProsVisual />, image: '/assets/אנשי מקצוע.webp', imageAspect: 'aspect-[7/10] !w-[70%] mx-auto' },
-                    { title: 'הסכם מכר ורכישת הדירה', desc: 'מלווים אתכם בהסדרת ההיבטים המשפטיים והפיננסיים עד חתימה על הסכם המכר.', icon: <Key size={32} />, visual: <ContractVisual />, image: '/assets/purchase-agreement.webp', imageAspect: 'aspect-[11/16] !w-[68%] mx-auto' }
+                    { title: 'אפיון אישי וניסוח תכנית עסקית', desc: 'מנתחים יחד את הצרכים, התקציב והיעדים כדי לבנות תכנית מותאמת אישית לרכישה חכמה.', icon: <Target size={32} />, visual: <MeetingVisual /> },
+                    { title: 'חקר שוק', desc: 'מבצעים ניתוח אזורים, מחירים והשוואות כדי לזהות את ההזדמנויות המושלמות עבורכם.', icon: <Search size={32} />, visual: <ResearchVisual /> },
+                    { title: 'הצגת עסקה', desc: 'מציגים רק את הנכסים הרלוונטיים, עם נתונים ברורים ומדויקים ותמונה מלאה.', icon: <Building size={32} />, visual: <PresentationVisual /> },
+                    { title: 'משא ומתן', desc: 'מנהלים עבורכם מו"מ מקצועי להשגת מחיר ותנאים מיטביים בעסקה.', icon: <Handshake size={32} />, visual: <NegotiationVisual /> },
+                    { title: 'מעורבות אנשי מקצוע ובדיקות חיוניות', desc: 'מכניסים לעבודה את כל אנשי המקצוע הרלוונטים בשביל לוודא שהנכס תקין בצורה מלאה.', icon: <ShieldCheck size={32} />, visual: <ProsVisual /> },
+                    { title: 'הסכם מכר ורכישת הדירה', desc: 'מלווים אתכם בהסדרת ההיבטים המשפטיים והפיננסיים עד חתימה על הסכם המכר.', icon: <Key size={32} />, visual: <ContractVisual /> }
                   ]}
                 />
               </div>
