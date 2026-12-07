@@ -262,7 +262,7 @@ class App {
     this.onResize();
     this.createGeometry();
     this.createMedias(items, bend, textColor, borderRadius, font);
-    this.update();
+    // The render loop is started by the component only while the gallery is on screen
     this.addEventListeners();
   }
   createRenderer() {
@@ -351,7 +351,16 @@ class App {
     }
     this.renderer.render({ scene: this.scene, camera: this.camera });
     this.scroll.last = this.scroll.current;
-    this.raf = window.requestAnimationFrame(this.update.bind(this));
+    if (this.running) this.raf = window.requestAnimationFrame(this.update.bind(this));
+  }
+  start() {
+    if (this.running) return;
+    this.running = true;
+    this.update();
+  }
+  stop() {
+    this.running = false;
+    window.cancelAnimationFrame(this.raf);
   }
   addEventListeners() {
     this.boundOnResize = this.onResize.bind(this);
@@ -370,7 +379,7 @@ class App {
     window.addEventListener('touchend', this.boundOnTouchUp);
   }
   destroy() {
-    window.cancelAnimationFrame(this.raf);
+    this.stop();
     window.removeEventListener('resize', this.boundOnResize);
     window.removeEventListener('mousewheel', this.boundOnWheel);
     window.removeEventListener('wheel', this.boundOnWheel);
@@ -414,7 +423,17 @@ export default function CircularGallery({
   useEffect(() => {
     if (!containerRef.current) return;
     const app = new App(containerRef.current, { items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase });
-    return () => { app.destroy(); };
+    // Rendering WebGL every frame is expensive, so run it only while the gallery is near the viewport
+    if (typeof IntersectionObserver === 'undefined') {
+      app.start();
+      return () => { app.destroy(); };
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) app.start(); else app.stop(); },
+      { rootMargin: '150px 0px' }
+    );
+    io.observe(containerRef.current);
+    return () => { io.disconnect(); app.destroy(); };
   }, []);
   return <div ref={containerRef} style={{ width: '100%', height: '100%' }} />;
 }

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, useScroll, useSpring, useTransform, MotionValue } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform, MotionValue } from 'framer-motion';
 
 // A construction site that progresses as the visitor scrolls the page:
 // excavation -> concrete frame rising floor by floor -> facade and lit windows -> roof.
@@ -96,7 +96,10 @@ const Cab: React.FC<{ color: string }> = ({ color }) => (
   </g>
 );
 
-const MixerTruck: React.FC<{ spin: MotionValue<number> }> = ({ spin }) => (
+const MixerTruck: React.FC<{ spin: MotionValue<number> }> = ({ spin }) => {
+  // The drum turns with the scroll (a free-running animation would repaint the whole scene every frame, forever)
+  const drum = useTransform(spin, (v) => ((Math.abs(v) / 14) % 26));
+  return (
   <g>
     <rect x="6" y="-24" width="164" height="7" fill="#3a4658" />
     <Cab color={GOLD} />
@@ -105,12 +108,11 @@ const MixerTruck: React.FC<{ spin: MotionValue<number> }> = ({ spin }) => (
       <clipPath id="drum-clip"><ellipse cx="108" cy="-54" rx="50" ry="25" /></clipPath>
       <ellipse cx="108" cy="-54" rx="50" ry="25" fill="#e8edf2" />
       <g clipPath="url(#drum-clip)" stroke={AQUA} strokeWidth="7" opacity="0.9">
-        <g>
+        <motion.g style={{ x: drum }}>
           {Array.from({ length: 9 }).map((_, i) => (
             <line key={i} x1={30 + i * 26} y1="-84" x2={8 + i * 26} y2="-24" />
           ))}
-          <animateTransform attributeName="transform" type="translate" from="0 0" to="26 0" dur="1.1s" repeatCount="indefinite" />
-        </g>
+        </motion.g>
       </g>
       <ellipse cx="108" cy="-54" rx="50" ry="25" fill="none" stroke="#8795a8" strokeWidth="1.5" />
       <path d="M152,-66 L170,-70 L170,-40 L152,-44 Z" fill="#8795a8" />
@@ -123,7 +125,8 @@ const MixerTruck: React.FC<{ spin: MotionValue<number> }> = ({ spin }) => (
     <Wheel cx={118} spin={spin} />
     <Wheel cx={146} spin={spin} />
   </g>
-);
+  );
+};
 
 const DumpTruck: React.FC<{ spin: MotionValue<number> }> = ({ spin }) => (
   <g>
@@ -181,12 +184,29 @@ const Excavator: React.FC<{ swing: MotionValue<number>; dig: MotionValue<number>
   </g>
 );
 
+// Pass a motion value on at most once every `ms`, so the scene is redrawn at a capped rate
+const useThrottled = (src: MotionValue<number>, ms: number) => {
+  const out = useMotionValue(src.get());
+  useEffect(() => {
+    let last = 0;
+    let timer: number | undefined;
+    const push = () => { last = performance.now(); timer = undefined; out.set(src.get()); };
+    const unsub = src.on('change', () => {
+      const wait = ms - (performance.now() - last);
+      if (wait <= 0) push();
+      else if (timer === undefined) timer = window.setTimeout(push, wait);
+    });
+    return () => { unsub(); if (timer !== undefined) window.clearTimeout(timer); };
+  }, [src, out, ms]);
+  return out;
+};
+
 const BuildingBackdrop: React.FC = () => {
   // Phones get a lighter scene: the main tower only, and no spring smoothing (touch scroll is already smooth)
   const [light] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches);
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
-  const p = light ? scrollYProgress : smooth;
+  const p = useThrottled(light ? scrollYProgress : smooth, light ? 66 : 33);
   const towers = light ? [MAIN] : TOWERS;
 
   // Tower crane rides above the main tower, then leaves once the roof is on
