@@ -4,14 +4,14 @@ interface Props { onNavigate: (page: string) => void; }
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="mb-10">
-    <h2 className="text-2xl font-black text-navy mb-4 border-r-4 border-gold pr-4">{title}</h2>
-    <div className="text-navy/70 leading-relaxed space-y-3 text-lg font-medium">{children}</div>
+    <h2 className="text-2xl font-black text-white mb-4 border-r-4 border-gold pr-4">{title}</h2>
+    <div className="text-white/70 leading-relaxed space-y-3 text-lg font-medium">{children}</div>
   </div>
 );
 
 const PrivacyPolicy: React.FC<Props> = ({ onNavigate }) => (
-  <div className="min-h-screen bg-offwhite">
-    <div className="bg-navy pt-32 md:pt-48 pb-16 md:pb-20 text-center">
+  <div className="min-h-screen ">
+    <div className="border-b border-aqua/10 pt-32 md:pt-48 pb-16 md:pb-20 text-center">
       <h1 className="text-4xl md:text-5xl font-black text-white">מדיניות פרטיות</h1>
       <p className="text-white/50 mt-4 text-lg">עודכן לאחרונה: מאי 2026</p>
     </div>
@@ -46,7 +46,7 @@ const PrivacyPolicy: React.FC<Props> = ({ onNavigate }) => (
         <p>אנו שומרים לעצמנו את הזכות לעדכן מדיניות זו. שינויים מהותיים יפורסמו בעמוד זה.</p>
       </Section>
       <div className="mt-16 text-center">
-        <button onClick={() => onNavigate('home')} className="bg-navy text-white px-10 py-4 rounded-2xl font-black text-lg hover:bg-navy/80 transition-colors">חזרה לדף הבית</button>
+        <button onClick={() => onNavigate('home')} className="bg-gold text-ink px-10 py-4 rounded-2xl font-black text-lg hover:brightness-110 transition-colors">חזרה לדף הבית</button>
       </div>
     </div>
   </div>

@@ -13,20 +13,16 @@ const VALUES = ['שקיפות', 'מקצוענות', 'רווחיות'];
 
 const Hero: React.FC<HeroProps> = ({ onConsult }) => {
   return (
-    <section id="home" className="relative bg-ink text-white overflow-hidden">
-      <div className="absolute inset-0 grid-lines pointer-events-none" />
-      <div className="absolute -top-40 -left-40 w-[42rem] h-[42rem] bg-gold/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute top-1/3 -right-40 w-[36rem] h-[36rem] bg-navy/60 rounded-full blur-[140px] pointer-events-none" />
-
+    <section id="home" className="relative text-white overflow-hidden">
       <div className="container mx-auto px-5 md:px-10 relative z-10 pt-28 md:pt-36 pb-14 md:pb-20 lg:min-h-[92vh] grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Text */}
         <div className="lg:col-span-7 text-right animate-[fadeInUp_0.8s_ease-out_both]">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-gold/10 border border-gold/25 rounded-full mb-7">
-            <ShieldCheck className="text-gold" size={16} />
-            <span className="text-gold font-black tracking-widest text-xs">שקיפות, מקצוענות, רווחיות</span>
+          <div className="pill mb-7">
+            <ShieldCheck size={16} />
+            <span>שקיפות, מקצוענות, רווחיות</span>
           </div>
           <h1 className="display text-[clamp(2.9rem,8.2vw,6.75rem)] mb-7">
-            <span className="text-gold">צמד ברזל</span> <br />
+            <span className="grad-text">צמד ברזל</span> <br />
             מובילים מהפכה בעולם הנדל&quot;ן.
           </h1>
           <p className="text-lg md:text-2xl text-white/70 leading-relaxed mb-9 max-w-2xl">
@@ -56,7 +52,7 @@ const Hero: React.FC<HeroProps> = ({ onConsult }) => {
 
         {/* Photo */}
         <div className="lg:col-span-5 relative animate-[fadeIn_1s_ease-out_0.2s_both]">
-          <div className="absolute -inset-3 md:-inset-4 border border-gold/30 rounded-[2.25rem] rotate-2 pointer-events-none" />
+          <div className="absolute -inset-3 md:-inset-4 border border-aqua/30 rounded-[2.25rem] rotate-2 pointer-events-none" />
           <div className="relative rounded-[2rem] overflow-hidden aspect-[4/3] lg:aspect-square shadow-2xl shadow-black/50">
             <img
               src="/assets/hero.webp"
@@ -67,7 +63,7 @@ const Hero: React.FC<HeroProps> = ({ onConsult }) => {
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
             <div className="absolute bottom-0 inset-x-0 p-5 md:p-6 grid grid-cols-2 gap-3">
               {[STATS[1], STATS[0]].map((s) => (
-                <div key={s.label} className="bg-ink/70 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-3 text-right">
+                <div key={s.label} className="glass-soft rounded-2xl px-4 py-3 text-right">
                   <div className="font-inter font-bold text-3xl md:text-4xl text-gold leading-none">{s.value}{s.suffix}</div>
                   <div className="text-white/80 font-bold text-sm mt-1.5">{s.label}</div>
                 </div>
@@ -83,12 +79,12 @@ const Hero: React.FC<HeroProps> = ({ onConsult }) => {
       </div>
 
       {/* Values marquee */}
-      <div className="relative z-10 bg-gold text-ink overflow-hidden py-3.5" dir="ltr" aria-hidden="true">
+      <div className="relative z-10 overflow-hidden py-4 border-y border-aqua/15 bg-aqua/[0.06]" dir="ltr" aria-hidden="true">
         <div className="marquee-track items-center">
           {Array.from({ length: 16 }).map((_, i) => (
-            <span key={i} className="display text-2xl md:text-3xl whitespace-nowrap px-6 md:px-9 flex items-center gap-12 md:gap-[4.5rem]" dir="rtl">
+            <span key={i} className="display grad-text text-2xl md:text-3xl whitespace-nowrap px-6 md:px-9 flex items-center gap-12 md:gap-[4.5rem]" dir="rtl">
               {VALUES[i % VALUES.length]}
-              <span className="w-2 h-2 rounded-full bg-ink/40 inline-block" />
+              <span className="w-2 h-2 rounded-full bg-gold inline-block" />
             </span>
           ))}
         </div>

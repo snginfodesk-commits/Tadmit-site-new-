@@ -7,6 +7,8 @@ import WhatsAppButton from './components/WhatsAppButton';
 import CookieConsent from './components/CookieConsent';
 import ScrollProgress from './components/ScrollProgress';
 import MobileCtaBar from './components/MobileCtaBar';
+import BuildingBackdrop from './components/BuildingBackdrop';
+import SectionHeader from './components/SectionHeader';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
@@ -170,7 +172,7 @@ const App: React.FC = () => {
         <div className="text-4xl md:text-5xl lg:text-6xl font-black text-gold mb-2">
           {count}{suffix}
         </div>
-        <div className="text-navy/60 font-bold text-sm md:text-base">{label}</div>
+        <div className="text-white/60 font-bold text-sm md:text-base">{label}</div>
       </div>
     );
   };
@@ -192,7 +194,7 @@ const App: React.FC = () => {
     ];
     return (
       <>
-      <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto mb-16 py-10 px-6 bg-white/5 backdrop-blur-sm rounded-[3rem] border border-white/10 shadow-xl">
+      <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto mb-16 py-10 px-6 glass rounded-[2rem]">
         {stats.map((stat, i) => (
           <div key={i} className="text-center">
             <div className="text-4xl md:text-5xl lg:text-6xl font-black text-gold mb-2 font-inter">
@@ -228,11 +230,11 @@ const App: React.FC = () => {
               onConsult={openConsult}
             />
 
-            <section className="py-24 bg-white">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl">
                 <div className="text-center mb-16">
-                  <h2 className="display text-4xl md:text-6xl text-ink mb-6">התהליך שלנו - צעד אחרי צעד</h2>
-                  <div className="w-24 h-1.5 bg-gold mx-auto rounded-full" />
+                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white mb-6">התהליך שלנו - צעד אחרי צעד</h2>
+                  <div className="h-1.5 w-32 mx-auto rounded-full grad-bar" />
                 </div>
 
                 <Timeline
@@ -248,9 +250,9 @@ const App: React.FC = () => {
               </div>
             </section>
 
-            <section className="py-24 bg-offwhite">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl text-right">
-                <h2 className="display text-4xl md:text-6xl text-ink mb-16 text-center">מה עוד מקבלים בליווי?</h2>
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white mb-16 text-center">מה עוד מקבלים בליווי?</h2>
                 <div className="grid md:grid-cols-3 gap-8">
                   {[
                     { icon: <Search size={32} />, title: 'ניתוח שוק מעמיק', desc: 'בחינת מגמות, מחירי עסקאות ופוטנציאל עליית ערך לפי אזור.' },
@@ -260,17 +262,17 @@ const App: React.FC = () => {
                     { icon: <Shield size={32} />, title: 'שקיפות מלאה', desc: 'כל נכס שנבדק מגיע עם דו"ח: מה מצאנו, למה כן/לא, ומה ההמלצה.' },
                     { icon: <Gem size={32} />, title: 'מיקוד ברווח מיום הקנייה', desc: 'מחפשים עסקאות עם פוטנציאל רווח כבר ביום הרכישה - לא "קנייה ממוצעת".' }
                   ].map((item, idx) => (
-                    <div key={idx} className="p-10 bg-white rounded-[2.5rem] shadow-sm border border-navy/5 hover:shadow-xl transition-all duration-300 text-right">
-                      <div className="text-gold mb-6">{item.icon}</div>
-                      <h4 className="text-xl font-black text-navy mb-2">{item.title}</h4>
-                      <p className="text-navy/60 font-medium">{item.desc}</p>
+                    <div key={idx} className="p-8 md:p-10 glass glass-hover rounded-[2rem] text-right">
+                      <div className="w-16 h-16 rounded-2xl icon-tile mb-6">{item.icon}</div>
+                      <h4 className="text-xl font-black text-white mb-2">{item.title}</h4>
+                      <p className="text-white/60 font-medium">{item.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
             </section>
 
-            <section className="py-24 bg-navy relative overflow-hidden">
+            <section className="py-16 md:py-24 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-gold/5 blur-[140px] rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
               <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gold/5 blur-[160px] rounded-full translate-x-1/3 translate-y-1/3 pointer-events-none" />
               <div className="container mx-auto px-6 max-w-6xl relative z-10">
@@ -279,7 +281,7 @@ const App: React.FC = () => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
-                    className="text-gold font-black tracking-[0.4em] uppercase text-sm block mb-4"
+                    className="pill mb-6"
                   >
                     הצלחות שמדברות בעד עצמן
                   </motion.span>
@@ -291,14 +293,14 @@ const App: React.FC = () => {
                   >
                     סיפורי הצלחה
                   </motion.h2>
-                  <div className="w-24 h-2 bg-gold mx-auto rounded-full shadow-lg shadow-gold/20" />
+                  <div className="h-1.5 w-32 mx-auto rounded-full grad-bar" />
                 </div>
                 <SuccessStories category="ליווי אישי" />
               </div>
             </section>
 
             <OtherPaths current="personal" navigateTo={navigateTo} />
-            <section className="py-24 bg-white">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
               </div>
@@ -315,9 +317,9 @@ const App: React.FC = () => {
               badge="כוח הקבוצה"
               onConsult={openConsult}
             />
-            <section className="py-24 bg-white">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl text-right">
-                <h2 className="display text-4xl md:text-6xl text-ink text-center mb-16">תהליך קבוצת הרוכשים</h2>
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white text-center mb-16">תהליך קבוצת הרוכשים</h2>
                 <Timeline
                   steps={[
                     { title: 'גיבוש הקבוצה', desc: 'איחוד משקיעים עם הון עצמי דומה ויעדים משותפים.', icon: <Users size={32} />, image: '/assets/group-formation.webp' },
@@ -331,7 +333,7 @@ const App: React.FC = () => {
               </div>
             </section>
             <OtherPaths current="group" navigateTo={navigateTo} />
-            <section className="py-24 bg-white">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
               </div>
@@ -348,12 +350,12 @@ const App: React.FC = () => {
               badge="ערך מוסף"
               onConsult={openConsult}
             />
-            <section className="py-24 bg-offwhite">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl text-right">
                 <div className="text-center mb-16">
-                  <span className="text-gold font-black tracking-[0.4em] uppercase text-sm block mb-4">מדריכים להורדה חינמית</span>
-                  <h2 className="display text-4xl md:text-6xl text-ink mb-6">תוכן מקצועי שיעזור לכם להשקיע חכם יותר</h2>
-                  <div className="w-24 h-1.5 bg-gold mx-auto rounded-full" />
+                  <span className="pill mb-6">מדריכים להורדה חינמית</span>
+                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white mb-6">תוכן מקצועי שיעזור לכם להשקיע חכם יותר</h2>
+                  <div className="h-1.5 w-32 mx-auto rounded-full grad-bar" />
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-8">
@@ -429,19 +431,19 @@ const App: React.FC = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: idx * 0.1 }}
-                      className="group relative block bg-white rounded-[2.5rem] p-10 shadow-xl shadow-navy/5 border border-navy/5 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 overflow-hidden"
+                      className="group relative block glass glass-hover rounded-[2rem] p-8 md:p-10 overflow-hidden"
                     >
                       <div className="absolute top-0 left-0 w-32 h-32 bg-gold/5 blur-3xl rounded-full -translate-x-1/2 -translate-y-1/2 group-hover:bg-gold/10 transition-colors duration-500 pointer-events-none" />
                       <div className="relative">
                         <div className="flex justify-end mb-6">
-                          <div className="w-16 h-16 bg-navy text-gold rounded-2xl flex items-center justify-center shadow-lg shadow-navy/10 group-hover:scale-110 transition-transform duration-500">
+                          <div className="w-16 h-16 rounded-2xl icon-tile group-hover:scale-110 transition-transform duration-500">
                             {g.icon}
                           </div>
                         </div>
-                        <h3 className="text-2xl font-black text-navy mb-4 leading-tight">{g.title}</h3>
-                        <p className="text-navy/60 font-medium leading-relaxed mb-8 min-h-[6rem]">{g.desc}</p>
-                        <div className="flex items-center justify-between pt-6 border-t border-navy/5">
-                          <span className="text-sm text-navy/40 font-medium">{g.pages} עמודים · PDF</span>
+                        <h3 className="text-2xl font-black text-white mb-4 leading-tight">{g.title}</h3>
+                        <p className="text-white/60 font-medium leading-relaxed mb-8 min-h-[6rem]">{g.desc}</p>
+                        <div className="flex items-center justify-between pt-6 border-t border-white/10">
+                          <span className="text-sm text-white/40 font-medium">{g.pages} עמודים · PDF</span>
                           <span className="inline-flex items-center gap-2 text-gold font-black group-hover:gap-3 transition-all">
                             לקבלה במייל
                           </span>
@@ -452,13 +454,13 @@ const App: React.FC = () => {
                 </div>
 
                 <div className="mt-12 text-center">
-                  <p className="text-navy/50 font-medium text-sm">משאירים אימייל - המדריך נשלח אליכם תוך דקה. בחינם, אפשר להסיר את ההרשמה בכל עת.</p>
+                  <p className="text-white/50 font-medium text-sm">משאירים אימייל - המדריך נשלח אליכם תוך דקה. בחינם, אפשר להסיר את ההרשמה בכל עת.</p>
                 </div>
               </div>
             </section>
             <FAQ />
             <OtherPaths current="value" navigateTo={navigateTo} />
-            <section className="py-24 bg-white">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
               </div>
@@ -477,13 +479,13 @@ const App: React.FC = () => {
             />
 
             {/* Our Story Section */}
-            <section className="py-24 bg-white overflow-hidden">
+            <section className="py-16 md:py-24 relative overflow-hidden">
               <div className="container mx-auto px-6 max-w-6xl">
                 <div className="grid lg:grid-cols-2 gap-20 items-center text-right">
                   <div className="order-2 lg:order-1 relative">
                     <div className="absolute -right-8 -top-8 w-24 h-24 bg-gold/10 rounded-full blur-2xl pointer-events-none" />
-                    <h2 className="text-4xl md:text-5xl font-black text-navy mb-8 border-r-8 border-gold pr-6 relative z-10">הסיפור שלנו</h2>
-                    <div className="space-y-6 text-lg md:text-xl text-navy/80 leading-relaxed font-medium">
+                    <h2 className="text-4xl md:text-5xl font-black text-white mb-8 border-r-8 border-aqua pr-6 relative z-10">הסיפור שלנו</h2>
+                    <div className="space-y-6 text-lg md:text-xl text-white/80 leading-relaxed font-medium">
                       <p>
                         עמית ונעם, קצינים במילואים, הקימו את ״צמד ברזל״ מתוך הבנה ששוק הנדל״ן הישראלי צמא לאמינות, שקיפות ומקצועיות ללא פשרות.
                       </p>
@@ -497,10 +499,10 @@ const App: React.FC = () => {
                   </div>
                   <div className="order-1 lg:order-2 relative">
                     <div className="relative h-[580px] md:h-[680px]">
-                      <div className="absolute top-0 right-0 w-[432px] md:w-[504px] aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white rotate-[-6deg] hover:rotate-0 transition-transform duration-500">
+                      <div className="absolute top-0 right-0 w-[432px] md:w-[504px] aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-black/50 border border-aqua/30 rotate-[-6deg] hover:rotate-0 transition-transform duration-500">
                         <img src="/assets/about1.webp" loading="lazy" alt="צמד ברזל" className="w-full h-full object-cover" />
                       </div>
-                      <div className="absolute bottom-0 left-0 w-[432px] md:w-[504px] aspect-[5/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white rotate-[5deg] hover:rotate-0 transition-transform duration-500">
+                      <div className="absolute bottom-0 left-0 w-[432px] md:w-[504px] aspect-[5/3] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-black/50 border border-aqua/30 rotate-[5deg] hover:rotate-0 transition-transform duration-500">
                         <img src="/assets/about2.webp" loading="lazy" alt="צמד ברזל" className="w-full h-full object-cover" />
                       </div>
                       <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-gold/20 rounded-full blur-3xl -z-10 pointer-events-none" />
@@ -511,11 +513,11 @@ const App: React.FC = () => {
             </section>
 
             {/* Core Values Section */}
-            <section className="py-24 bg-offwhite">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl text-right">
                 <div className="text-center mb-16">
-                  <h2 className="display text-4xl md:text-6xl text-ink mb-6">ערכי הליבה שלנו</h2>
-                  <div className="w-24 h-1.5 bg-gold mx-auto rounded-full" />
+                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white mb-6">ערכי הליבה שלנו</h2>
+                  <div className="h-1.5 w-32 mx-auto rounded-full grad-bar" />
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-8">
@@ -524,12 +526,12 @@ const App: React.FC = () => {
                     { title: 'שקיפות מלאה', icon: <Search size={40} />, desc: 'אתם חשופים לכל הנתונים, המספרים והמשמעויות. אצלנו אין אותיות קטנות ואין הפתעות של הרגע האחרון.' },
                     { title: 'מקצוענות בשטח', icon: <Target size={40} />, desc: 'יורדים לפרטים הקטנים ביותר, מנתחים עסקאות לעומק רב ומביאים תוצאות מוכחות עם 0 מקום לטעויות.' }
                   ].map((val, idx) => (
-                    <div key={idx} className="bg-white p-10 rounded-[2.5rem] shadow-xl shadow-navy/5 border border-navy/5 hover:-translate-y-2 transition-transform duration-500">
-                      <div className="w-20 h-20 bg-navy text-gold rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-navy/10">
+                    <div key={idx} className="glass glass-hover p-8 md:p-10 rounded-[2rem]">
+                      <div className="w-20 h-20 rounded-2xl icon-tile mb-8">
                         {val.icon}
                       </div>
-                      <h3 className="text-2xl font-black text-navy mb-4">{val.title}</h3>
-                      <p className="text-lg text-navy/70 leading-relaxed font-medium">{val.desc}</p>
+                      <h3 className="text-2xl font-black text-white mb-4">{val.title}</h3>
+                      <p className="text-lg text-white/70 leading-relaxed font-medium">{val.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -538,7 +540,7 @@ const App: React.FC = () => {
 
             <Team />
 
-            <section className="py-24 bg-white border-t border-navy/5">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
               </div>
@@ -554,7 +556,7 @@ const App: React.FC = () => {
               subtitle="אנחנו כאן כדי לענות על כל שאלה ולתאם שיחת ייעוץ אישית."
               badge="נהיה בקשר"
             />
-            <section className="py-24 bg-offwhite">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
               </div>
@@ -595,7 +597,7 @@ const App: React.FC = () => {
             <Testimonials />
             <FAQ />
             <IsraeliMap />
-            <section className="py-24 bg-white">
+            <section className="py-16 md:py-24 relative">
               <div className="container mx-auto px-6 max-w-6xl">
                 <ContactForm />
               </div>
@@ -606,10 +608,10 @@ const App: React.FC = () => {
       default:
         return (
           <motion.div key="404" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="min-h-screen bg-offwhite flex flex-col items-center justify-center text-center px-6">
-              <div className="text-9xl font-black text-navy/10 mb-4">404</div>
-              <h1 className="text-4xl md:text-5xl font-black text-navy mb-4">הדף לא נמצא</h1>
-              <p className="text-navy/60 text-xl mb-10">נראה שהכתובת שהזנת אינה קיימת. בואו נחזיר לבית.</p>
+            <div className="min-h-screen flex flex-col items-center justify-center text-center px-6">
+              <div className="text-9xl font-black text-white/10 mb-4">404</div>
+              <h1 className="text-4xl md:text-5xl font-black text-white mb-4">הדף לא נמצא</h1>
+              <p className="text-white/60 text-xl mb-10">נראה שהכתובת שהזנת אינה קיימת. בואו נחזיר לבית.</p>
               <button
                 onClick={() => navigateTo('home')}
                 className="bg-gold text-navy px-10 py-4 rounded-2xl font-black text-xl hover:scale-105 transition-transform shadow-xl shadow-gold/20 flex items-center gap-3"
@@ -625,12 +627,13 @@ const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="relative antialiased selection:bg-gold selection:text-navy">
+    <div className="relative antialiased selection:bg-aqua selection:text-ink">
+      <BuildingBackdrop />
       <ScrollProgress />
       <Navbar onNavigate={navigateTo} onConsult={openConsult} currentPage={currentPage} />
 
-      <main>
-        <Suspense fallback={<div className="min-h-screen bg-offwhite" />}>
+      <main className="relative z-10">
+        <Suspense fallback={<div className="min-h-screen" />}>
           <AnimatePresence mode="wait">
             {renderPage()}
           </AnimatePresence>

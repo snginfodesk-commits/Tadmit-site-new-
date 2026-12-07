@@ -1,31 +1,19 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
+import { TrendingUp, Handshake, Smile, MapPin } from 'lucide-react';
 import { STATS } from '../constants';
 import CountUp from './CountUp';
+import SectionHeader from './SectionHeader';
+
+const ICONS = [<TrendingUp size={20} />, <Handshake size={20} />, <Smile size={20} />, <MapPin size={20} />];
 
 const Stats: React.FC = () => {
   return (
-    <section className="py-20 lg:py-32 bg-white relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-12 lg:mb-20">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            className="eyebrow"
-          >
-            הצלחה מוכחת בשטח
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="display text-4xl md:text-6xl lg:text-7xl text-ink mt-5"
-          >
-            המספרים שמאחורי הקרקע
-          </motion.h2>
-        </div>
+    <section className="py-20 lg:py-28 relative">
+      <div className="container mx-auto px-5 md:px-10 relative z-10">
+        <SectionHeader eyebrow="הצלחה מוכחת בשטח" icon={<TrendingUp size={14} />} title="המספרים שמאחורי" highlight="הקרקע" />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-0">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
           {STATS.map((stat, idx) => (
             <motion.div
               key={idx}
@@ -33,18 +21,14 @@ const Stats: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className={`text-center relative ${idx !== STATS.length - 1 ? 'lg:border-l border-gold/20' : ''}`}
+              className="glass glass-hover rounded-[1.75rem] px-4 py-8 md:py-10 text-center"
             >
-              <div className="text-5xl md:text-7xl lg:text-8xl font-black text-navy mb-4 tracking-tighter font-inter">
-                <CountUp
-                  to={parseInt(stat.value)}
-                  duration={2.5}
-                  delay={idx * 0.15}
-                  className="font-inter"
-                />
-                {stat.suffix && <span>{stat.suffix}</span>}
+              <div className="text-aqua mb-4 flex justify-center">{ICONS[idx % ICONS.length]}</div>
+              <div className="text-5xl md:text-7xl font-black text-white mb-3 tracking-tighter font-inter leading-none">
+                <CountUp to={parseInt(stat.value)} duration={2.5} delay={idx * 0.15} className="font-inter" />
+                {stat.suffix && <span className="grad-text">{stat.suffix}</span>}
               </div>
-              <p className="text-gold font-black text-lg md:text-xl leading-tight max-w-[150px] mx-auto">
+              <p className="text-white/50 font-bold text-base md:text-lg leading-tight max-w-[150px] mx-auto">
                 {stat.label}
               </p>
             </motion.div>

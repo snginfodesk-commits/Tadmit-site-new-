@@ -4,6 +4,8 @@
 
 body {
   font-family: "Heebo", sans-serif;
+  background: #0a1628;
+  color: #fff;
   overflow-x: hidden;
 }
 
@@ -100,4 +102,44 @@ html.a11y-stop *, html.a11y-stop *::before, html.a11y-stop *::after {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .animate-marquee { animation: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* ---- Unified "map section" look: glass cards, aqua-to-gold accents ---- */
+.glass {
+  background: linear-gradient(135deg, rgba(0,180,216,0.10), rgba(255,255,255,0.03));
+  border: 1px solid rgba(0,180,216,0.16);
+}
+.glass-soft {
+  background: rgba(13,27,42,0.55);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+@media (min-width: 768px) {
+  .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .glass-soft { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+.glass-hover { transition: transform .4s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease; }
+.glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,180,216,0.45);
+  box-shadow: 0 16px 40px rgba(0,180,216,0.12);
+}
+.grad-text {
+  background: linear-gradient(to right, #00b4d8, #48cae4, #D4AF37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-bar { background: linear-gradient(90deg, #00b4d8, #D4AF37); }
+.pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem 1.25rem; border-radius: 9999px;
+  color: #00b4d8; font-weight: 900; letter-spacing: .3em; font-size: .75rem;
+  background: linear-gradient(135deg, rgba(0,180,216,0.15), rgba(212,175,55,0.10));
+  border: 1px solid rgba(0,180,216,0.2);
+}
+.icon-tile {
+  display: flex; align-items: center; justify-content: center;
+  color: #00b4d8;
+  background: rgba(0,180,216,0.10);
+  border: 1px solid rgba(0,180,216,0.22);
 }

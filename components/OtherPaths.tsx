@@ -11,7 +11,7 @@ interface OtherPathsProps {
 const OtherPaths: React.FC<OtherPathsProps> = ({ current, navigateTo }) => {
   const others = SERVICES.filter((s) => s.href !== `#${current}`);
   return (
-    <section className="py-16 md:py-20 bg-ink text-white">
+    <section className="py-12 md:py-16 text-white relative">
       <div className="container mx-auto px-5 md:px-10 max-w-6xl">
         <div className="grid md:grid-cols-2 gap-5">
           {others.map((s) => (
@@ -19,10 +19,10 @@ const OtherPaths: React.FC<OtherPathsProps> = ({ current, navigateTo }) => {
               key={s.href}
               href={s.href}
               onClick={(e) => { e.preventDefault(); navigateTo(s.href); }}
-              className="group flex items-center justify-between gap-6 text-right bg-white/[0.04] border border-white/10 hover:border-gold/50 hover:bg-white/[0.07] rounded-[1.75rem] p-7 md:p-8 transition-all duration-300"
+              className="group flex items-center justify-between gap-6 text-right glass glass-hover rounded-[1.75rem] p-7 md:p-8"
             >
               <div>
-                <span className="eyebrow block mb-3">{NAV_LINKS.find((l) => l.href === s.href)?.label}</span>
+                <span className="block mb-3 text-aqua font-black tracking-[0.25em] text-xs">{NAV_LINKS.find((l) => l.href === s.href)?.label}</span>
                 <span className="display block text-3xl md:text-4xl mb-3">{s.title}</span>
                 <span className="text-gold font-black">גלו עוד על המסלול</span>
               </div>

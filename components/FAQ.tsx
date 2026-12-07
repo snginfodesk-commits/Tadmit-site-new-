@@ -38,23 +38,22 @@ const FAQ: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
-    <section className="py-16 md:py-24 bg-offwhite" dir="rtl">
+    <section className="py-16 md:py-24 relative" dir="rtl">
       <div className="container mx-auto px-6 max-w-4xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.7 }}
           className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-navy font-black tracking-[0.2em] uppercase text-xs mb-6"
-            style={{ background: 'rgba(212,175,55,0.15)', border: '1px solid rgba(212,175,55,0.3)' }}>
+          <span className="pill mb-6">
             <HelpCircle size={14} />
             שאלות נפוצות
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-navy leading-tight tracking-tighter mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white leading-tight tracking-tighter mb-6">
             יש לך שאלות?{' '}
-            <span className="text-gold">יש לנו תשובות</span>
+            <span className="grad-text">יש לנו תשובות</span>
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-l from-gold to-navy/40 mx-auto rounded-full" />
+          <div className="h-1.5 w-32 mx-auto rounded-full grad-bar" />
         </motion.div>
 
         {/* Accordion */}
@@ -70,14 +69,15 @@ const FAQ: React.FC = () => {
                 transition={{ delay: idx * 0.06 }}
                 className="rounded-2xl overflow-hidden"
                 style={{
-                  background: isOpen ? '#1B3A5C' : 'white',
-                  border: isOpen ? '1px solid rgba(212,175,55,0.35)' : '1px solid rgba(27,58,92,0.1)',
-                  boxShadow: isOpen ? '0 8px 32px rgba(27,58,92,0.18)' : '0 2px 8px rgba(0,0,0,0.04)',
+                  background: isOpen ? 'linear-gradient(135deg, rgba(0,180,216,0.16), rgba(13,27,42,0.9))' : 'rgba(13,27,42,0.55)',
+                  border: isOpen ? '1px solid rgba(0,180,216,0.45)' : '1px solid rgba(255,255,255,0.08)',
+                  boxShadow: isOpen ? '0 8px 28px rgba(0,180,216,0.14)' : 'none',
                   transition: 'background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease'
                 }}>
                 {/* Question row */}
                 <button
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-4 px-7 py-5 text-right"
                   style={{ cursor: 'pointer' }}>
                   <motion.div
@@ -85,12 +85,12 @@ const FAQ: React.FC = () => {
                     transition={{ duration: 0.25 }}>
                     <ChevronDown
                       size={22}
-                      style={{ color: isOpen ? '#D4AF37' : '#1B3A5C', flexShrink: 0 }}
+                      style={{ color: isOpen ? '#D4AF37' : '#00b4d8', flexShrink: 0 }}
                     />
                   </motion.div>
                   <span
                     className="font-black text-base md:text-lg leading-snug flex-1"
-                    style={{ color: isOpen ? 'white' : '#1B3A5C' }}>
+                    style={{ color: isOpen ? 'white' : 'rgba(255,255,255,0.9)' }}>
                     {item.q}
                   </span>
                 </button>

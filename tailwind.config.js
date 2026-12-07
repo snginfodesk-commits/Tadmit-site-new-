@@ -12,6 +12,7 @@ export default {
       colors: {
         navy: '#1B3A5C',
         ink: '#0A1628',
+        aqua: '#00B4D8',
         gold: '#D4AF37',
         offwhite: '#F8F6F1',
         whatsapp: '#25D366',

@@ -10,7 +10,7 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="bg-ink pt-16 md:pt-24 pb-28 md:pb-12 text-white border-t border-white/10">
+    <footer className="relative z-10 bg-[#07101d]/90 pt-16 md:pt-24 pb-28 md:pb-12 text-white border-t border-aqua/15">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 mb-12 md:mb-20 text-right">
           {/* Column 1: Brand */}
