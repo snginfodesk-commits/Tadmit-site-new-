@@ -9,21 +9,19 @@ export const CRM_LEAD_URL = 'https://ironteam-crm.vercel.app/api/lead-create';
 export const WHATSAPP_URL = 'https://wa.me/972548654555?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D';
 export const WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/CZxdM5QHuOhI8iyQMgCEVn';
 
+// Sends the lead to both destinations in parallel. The visitor sees an error only when
+// neither of them accepted it, so one system being down never blocks a lead the other received.
 export async function submitLead(name: string, phone: string): Promise<void> {
-  const crm = fetch(CRM_LEAD_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, phone, source: 'אתר תדמית', page: 'contact' }),
-  }).catch(() => null);
-  await fetch(N8N_WEBHOOK_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name,
-      phone,
-      timestamp: new Date().toISOString(),
-      source: 'ironteam.co.il',
-    }),
-  });
-  await crm;
+  const post = (url: string, body: unknown) =>
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }).then((res) => res.ok, () => false);
+
+  const [crmOk, n8nOk] = await Promise.all([
+    post(CRM_LEAD_URL, { name, phone, source: 'אתר תדמית', page: 'contact' }),
+    post(N8N_WEBHOOK_URL, { name, phone, timestamp: new Date().toISOString(), source: 'ironteam.co.il' }),
+  ]);
+  if (!crmOk && !n8nOk) throw new Error('Lead delivery failed');
 }
