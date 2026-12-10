@@ -61,7 +61,7 @@ export default function CookieConsent({ onNavigate }: CookieConsentProps) {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-[9999] bg-white rounded-2xl shadow-2xl shadow-navy/15 border border-navy/10 p-4 md:p-6"
+          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-[150] bg-white rounded-2xl shadow-2xl shadow-navy/15 border border-navy/10 p-4 md:p-6"
           dir="rtl"
         >
           <button
