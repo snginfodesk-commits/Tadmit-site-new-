@@ -14,6 +14,8 @@ interface ConsultModalProps {
 const ConsultModal: React.FC<ConsultModalProps> = ({ open, onClose }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const lastFocused = useRef<HTMLElement | null>(null);
+  // Focus the first field automatically only with a mouse/keyboard; on touch it would pop the keyboard over the form
+  const finePointer = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 
   useEffect(() => {
     if (!open) return;
@@ -46,19 +48,23 @@ const ConsultModal: React.FC<ConsultModalProps> = ({ open, onClose }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[200] bg-ink/80 backdrop-blur-sm flex items-end md:items-center justify-center md:p-6"
-          onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
+          className="fixed inset-0 z-[200] bg-ink/90 md:bg-ink/80 md:backdrop-blur-sm overflow-y-auto overscroll-contain"
         >
+          {/* On phones the panel sits at the top and the overlay scrolls, so the on-screen keyboard never hides the submit button */}
+          <div
+            className="min-h-full flex items-start md:items-center justify-center p-3 pt-4 md:p-6"
+            onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
+          >
           <motion.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="consult-title"
-            initial={{ y: 40, opacity: 0 }}
+            initial={{ y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 40, opacity: 0 }}
+            exit={{ y: 24, opacity: 0 }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className="relative w-full md:max-w-lg bg-ink text-white border border-gold/25 rounded-t-[2rem] md:rounded-[2rem] p-7 md:p-10 shadow-2xl max-h-[92vh] overflow-y-auto text-right"
+            className="relative w-full md:max-w-lg bg-ink text-white border border-gold/25 rounded-[2rem] p-6 md:p-10 shadow-2xl text-right"
           >
             <button
               onClick={onClose}
@@ -68,13 +74,13 @@ const ConsultModal: React.FC<ConsultModalProps> = ({ open, onClose }) => {
               <X size={22} />
             </button>
 
-            <p className="eyebrow mb-3">נהיה בקשר</p>
-            <h2 id="consult-title" className="display text-4xl md:text-5xl mb-4">לשיחת ייעוץ</h2>
-            <p className="text-white/60 text-lg leading-relaxed mb-8">
+            <p className="eyebrow mb-2 md:mb-3">נהיה בקשר</p>
+            <h2 id="consult-title" className="display text-3xl md:text-5xl mb-3 md:mb-4">לשיחת ייעוץ</h2>
+            <p className="text-white/60 text-base md:text-lg leading-relaxed mb-5 md:mb-8">
               אנחנו כאן כדי לענות על כל שאלה ולתאם שיחת ייעוץ אישית.
             </p>
 
-            <LeadFields idPrefix="consult" compact autoFocus />
+            <LeadFields idPrefix="consult" compact autoFocus={finePointer} />
 
             <a
               href={WHATSAPP_URL}
@@ -86,6 +92,7 @@ const ConsultModal: React.FC<ConsultModalProps> = ({ open, onClose }) => {
               דברו איתנו בוואטסאפ
             </a>
           </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
