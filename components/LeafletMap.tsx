@@ -95,6 +95,12 @@ const LeafletMap: React.FC<Props> = ({ cities, active, setActive }) => {
           100% { transform: scale(2.2); opacity: 0; }
         }
         .leaflet-container { background: #0a1628 !important; }
+        /* Site-style map: navy base with turquoise lines, made from plain OpenStreetMap tiles */
+        .leaflet-tile-pane { filter: grayscale(1) invert(1) contrast(1.6) brightness(1.1) sepia(1) hue-rotate(135deg) saturate(4); }
+        .leaflet-container::before {
+          content: ''; position: absolute; inset: 0; z-index: 401; pointer-events: none;
+          background: #0c2140; mix-blend-mode: screen;
+        }
         .leaflet-control-zoom {
           border: 1px solid rgba(0,180,216,0.25) !important;
           border-radius: 12px !important;
@@ -122,10 +128,10 @@ const LeafletMap: React.FC<Props> = ({ cities, active, setActive }) => {
         scrollWheelZoom={false}
         doubleClickZoom={true}
       >
+        {/* OpenStreetMap tiles need no API key; the navy and turquoise look comes from the CSS above */}
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-          subdomains="abcd"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           maxZoom={19}
         />
         <MapController cities={cities} active={active} />
