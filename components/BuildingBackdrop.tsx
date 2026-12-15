@@ -67,6 +67,12 @@ const Floor: React.FC<{ p: MotionValue<number>; tower: Tower; ti: number; f: num
                 <motion.rect x={wx} y={top + 10} width={ww} height={FLOOR_H - 17} rx="1.5" fill="url(#warm)" style={{ opacity: glow }} />
               )}
               {(f + c) % 2 === 0 && <rect x={wx - 2} y={top + FLOOR_H - 9} width={ww + 4} height="2.2" fill="#d5dde6" opacity="0.8" />}
+              {(f + c) % 2 === 0 && (f * 3 + c) % 4 === 0 && (
+                <motion.g style={{ opacity: glow }}>
+                  <circle cx={wx + 3} cy={top + FLOOR_H - 11.5} r="3" fill="#3fa66a" />
+                  <circle cx={wx + 6.5} cy={top + FLOOR_H - 12.5} r="2.4" fill="#57c285" />
+                </motion.g>
+              )}
             </g>
           );
         })}
@@ -74,6 +80,114 @@ const Floor: React.FC<{ p: MotionValue<number>; tower: Tower; ti: number; f: num
     </g>
   );
 };
+
+/* ---------- Branding: the building wrap, the site hoarding and the rooftop sign ---------- */
+const LOGO_MARK = '/assets/logo-2026-mark-white.png';
+const BRAND_FONT = { fontFamily: 'Heebo, sans-serif', fontWeight: 900 } as const;
+
+// A vertical construction banner on the main tower: one segment per floor, hung as each floor's frame is ready.
+const BANNER_ROWS = ['logo', 'צ', 'מ', 'ד', '', 'ב', 'ר', 'ז', 'ל'];
+const BANNER_TOP_FLOOR = 16;
+const BannerRow: React.FC<{ p: MotionValue<number>; row: number; gone: MotionValue<number> }> = ({ p, row, gone }) => {
+  const f = BANNER_TOP_FLOOR - row;
+  const step = (MAIN.to - MAIN.from) / MAIN.floors;
+  const a0 = MAIN.from + (f + 1.4) * step;
+  const shown = useTransform(p, [a0, a0 + step * 0.8], [0, 1]);
+  const opacity = useTransform([shown, gone] as MotionValue<number>[], ([a, g]: number[]) => a * (1 - g));
+  const top = GROUND - (f + 1) * FLOOR_H;
+  const x = MAIN.x + MAIN.w / 2 - 19;
+  const item = BANNER_ROWS[row];
+  return (
+    <motion.g style={{ opacity }}>
+      <rect x={x} y={top} width="38" height={FLOOR_H + 0.5} fill="#0A1628" />
+      <rect x={x} y={top} width="2" height={FLOOR_H + 0.5} fill={GOLD} />
+      <rect x={x + 36} y={top} width="2" height={FLOOR_H + 0.5} fill={GOLD} />
+      {row === 0 && <rect x={x} y={top} width="38" height="2.5" fill={GOLD} />}
+      {row === BANNER_ROWS.length - 1 && <rect x={x} y={top + FLOOR_H - 2} width="38" height="2.5" fill={GOLD} />}
+      {item === 'logo' ? (
+        <image href={LOGO_MARK} x={x + 9} y={top + 6} width="20" height="27.6" />
+      ) : item ? (
+        <text x={x + 19} y={top + 29} textAnchor="middle" fontSize="27" fill="#fff" style={BRAND_FONT}>{item}</text>
+      ) : (
+        <rect x={x + 11} y={top + FLOOR_H / 2 - 1} width="16" height="2" fill={GOLD} />
+      )}
+    </motion.g>
+  );
+};
+
+// Small brand board: logo mark + name, used on the site hoarding and the lobby
+const BrandBoard: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 74 }) => (
+  <g>
+    <rect x={x} y={y} width={w} height="22" rx="2" fill="#0A1628" stroke={GOLD} strokeWidth="1" />
+    <image href={LOGO_MARK} x={x + w - 15} y={y + 3.5} width="11" height="15.2" />
+    <text x={x + (w - 16) / 2} y={y + 15.5} textAnchor="middle" fontSize="12" fill="#fff" style={BRAND_FONT}>צמד ברזל</text>
+  </g>
+);
+
+/* ---------- Workers on the top deck (drawn standing on y = 0) ---------- */
+const Worker: React.FC<{ x: number; vest: string; walk: MotionValue<number>; range: number }> = ({ x, vest, walk, range }) => {
+  const dx = useTransform(walk, (v) => range * Math.sin(v));
+  return (
+    <g transform={`translate(${x},0)`}>
+      <motion.g style={{ x: dx }}>
+        <rect x="-2.6" y="-9" width="2.2" height="9" fill="#1d2a3c" />
+        <rect x="0.4" y="-9" width="2.2" height="9" fill="#1d2a3c" />
+        <rect x="-3.6" y="-19" width="7.2" height="11" rx="1.5" fill={vest} />
+        <rect x="-3.6" y="-15" width="7.2" height="1.6" fill="#f4f7fa" opacity="0.9" />
+        <circle cx="0" cy="-22.5" r="3" fill="#f1c9a5" />
+        <path d="M-3.8,-23 a3.8,3.8 0 0 1 7.6,0 Z" fill={GOLD} />
+        <rect x="-4.6" y="-23.4" width="9.2" height="1.2" rx="0.6" fill={GOLD} />
+      </motion.g>
+    </g>
+  );
+};
+
+/* ---------- Roof of a side tower: parapet, solar water heater, AC unit ---------- */
+const SideRoof: React.FC<{ p: MotionValue<number>; tower: Tower }> = ({ p, tower }) => {
+  const step = (tower.to - tower.from) / tower.floors;
+  const t0 = tower.to + step * 3.2;
+  const o = useTransform(p, [t0, t0 + 0.04], [0, 1]);
+  const top = GROUND - tower.floors * FLOOR_H;
+  return (
+    <motion.g style={{ opacity: o }}>
+      <rect x={tower.x - 4} y={top - 6} width={tower.w + 8} height="6" fill="#c7d0da" />
+      {/* solar water heater */}
+      <rect x={tower.x + 10} y={top - 20} width="20" height="9" rx="4.5" fill="#e8edf2" />
+      <path d={`M${tower.x + 8},${top - 6} L${tower.x + 34},${top - 6} L${tower.x + 30},${top - 15} L${tower.x + 12},${top - 15} Z`} fill="#16506b" stroke="#5fd3ea" strokeWidth="0.8" />
+      {/* AC unit + vent */}
+      <rect x={tower.x + tower.w - 30} y={top - 16} width="18" height="10" fill="#8795a8" />
+      <circle cx={tower.x + tower.w - 21} cy={top - 11} r="3.2" fill="#52647a" />
+    </motion.g>
+  );
+};
+
+/* ---------- Distant city behind the site (static) ---------- */
+const SKYLINE: [number, number, number][] = [
+  [-60, 70, 250], [0, 46, 330], [52, 60, 210], [300, 52, 300], [350, 70, 420], [424, 56, 260], [484, 80, 350], [570, 60, 230],
+];
+const Skyline: React.FC = () => (
+  <g opacity="0.55">
+    {SKYLINE.map(([x, w, h], i) => (
+      <g key={i}>
+        <rect x={x} y={GROUND - h} width={w} height={h} fill="#10233b" />
+        {Array.from({ length: Math.floor(h / 34) }).map((_, r) =>
+          (i * 5 + r * 3) % 4 === 0 ? <rect key={r} x={x + 8 + ((i + r) % 3) * 12} y={GROUND - h + 14 + r * 34} width="6" height="8" fill="#ffe9a6" opacity="0.55" /> : null
+        )}
+      </g>
+    ))}
+  </g>
+);
+
+const Tree: React.FC<{ x: number; grow: MotionValue<number>; s?: number }> = ({ x, grow, s = 1 }) => (
+  <g transform={`translate(${x},${GROUND}) scale(${s})`}>
+    <motion.g style={{ scale: grow, opacity: grow, transformOrigin: '0px 0px', transformBox: 'view-box' }}>
+      <rect x="-2" y="-22" width="4" height="22" fill="#6b4a2b" />
+      <circle cx="0" cy="-34" r="15" fill="#2f8f5b" />
+      <circle cx="-9" cy="-27" r="10" fill="#3fa66a" />
+      <circle cx="9" cy="-28" r="11" fill="#37995f" />
+    </motion.g>
+  </g>
+);
 
 /* ---------- Vehicles (drawn facing left; wheels touch y = 0) ---------- */
 const Wheel: React.FC<{ cx: number; spin: MotionValue<number>; r?: number }> = ({ cx, spin, r = 11 }) => (
@@ -204,9 +318,29 @@ const useThrottled = (src: MotionValue<number>, ms: number) => {
 const BuildingBackdrop: React.FC = () => {
   // Phones get a lighter scene: the main tower only, and no spring smoothing (touch scroll is already smooth)
   const [light] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches);
-  const { scrollYProgress } = useScroll();
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
-  const p = useThrottled(light ? scrollYProgress : smooth, light ? 66 : 33);
+  const { scrollY } = useScroll();
+  // The build finishes when the testimonials section scrolls into view (on pages without it: at the page end)
+  const end = useMotionValue(1);
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const full = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const el = document.getElementById('testimonials');
+      const target = el ? el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.55 : full;
+      end.set(Math.max(1, Math.min(full, target)));
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
+    const ro = new ResizeObserver(queue);
+    ro.observe(document.body);
+    window.addEventListener('resize', queue);
+    window.addEventListener('hashchange', queue);
+    return () => { ro.disconnect(); window.removeEventListener('resize', queue); window.removeEventListener('hashchange', queue); if (raf) cancelAnimationFrame(raf); };
+  }, [end]);
+  const progress = useTransform([scrollY, end], ([y, e]: number[]) => Math.max(0, Math.min(1, y / e)));
+  const smooth = useSpring(progress, { stiffness: 90, damping: 24, mass: 0.4 });
+  const p = useThrottled(light ? progress : smooth, light ? 66 : 33);
   const towers = light ? [MAIN] : TOWERS;
 
   // Tower crane rides above the main tower, then leaves once the roof is on
@@ -227,6 +361,22 @@ const BuildingBackdrop: React.FC = () => {
   const swing = useTransform(p, (v) => 10 * Math.sin(v * 120));
   const dig = useTransform(p, (v) => 16 * Math.sin(v * 120 + 1));
   const pitOpacity = useTransform(p, [0, 0.06, 0.12], [1, 1, 0]);
+
+  // Crew on the top deck: rides up with the frame, leaves when the roof goes on
+  const deckY = useTransform(p, [MAIN.from, MAIN.to], [GROUND - MAIN_TOP, 0]);
+  const crewOpacity = useTransform(p, [0.02, 0.05, 0.9, 0.94], [0, 1, 1, 0]);
+  const walk = useTransform(p, (v) => v * 70);
+  const spark = useTransform(p, (v) => (Math.sin(v * 900) > 0.2 ? 1 : 0));
+  // Branding: construction banner and hoarding while building, permanent signs once finished
+  const bannerGone = useTransform(p, [0.9, 0.94], [0, 1]);
+  const hoardingOpacity = useTransform(p, [0.88, 0.93], [1, 0]);
+  const finish = useTransform(p, [0.93, 0.99], [0, 1]);
+  const signGlow = useTransform(p, [0.95, 1], [0, 1]);
+  const lampGlow = useTransform(p, [0.94, 0.99], [0, 0.9]);
+  // Sky life
+  const birdsX = useTransform(p, [0.12, 0.7], [-80, 520]);
+  const birdsY = useTransform(p, (v) => 8 * Math.sin(v * 60));
+  const cloudX = useTransform(p, [0, 1], [-40, 120]);
 
   return (
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
@@ -263,11 +413,30 @@ const BuildingBackdrop: React.FC = () => {
             <stop offset="0" stopColor="#ffe9a6" />
             <stop offset="1" stopColor="#e9b949" />
           </linearGradient>
+          <filter id="sign-blur" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
+          <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#ffe9a6" stopOpacity="0.75" />
+            <stop offset="1" stopColor="#ffe9a6" stopOpacity="0" />
+          </radialGradient>
           <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#1b2636" />
             <stop offset="1" stopColor="#0c1420" />
           </linearGradient>
         </defs>
+
+        {/* Distant city, clouds and birds */}
+        <Skyline />
+        {!light && (
+          <>
+            <motion.g style={{ x: cloudX }} fill="#9fb4cc" opacity="0.1">
+              <ellipse cx="250" cy="110" rx="46" ry="12" /><ellipse cx="282" cy="100" rx="30" ry="12" />
+              <ellipse cx="60" cy="230" rx="40" ry="10" /><ellipse cx="34" cy="222" rx="24" ry="10" />
+            </motion.g>
+            <motion.g style={{ x: birdsX, y: birdsY }} fill="none" stroke="#c7d0da" strokeWidth="1.6" strokeLinecap="round" opacity="0.7">
+              <path d="M0,260 q5,-6 10,0 q5,-6 10,0" /><path d="M26,246 q4,-5 8,0 q4,-5 8,0" /><path d="M-18,244 q4,-5 8,0 q4,-5 8,0" />
+            </motion.g>
+          </>
+        )}
 
         {/* The plan: dashed outline of what is about to be built */}
         <g fill="none" stroke={AQUA} strokeOpacity="0.3" strokeWidth="1" strokeDasharray="5 7">
@@ -281,12 +450,45 @@ const BuildingBackdrop: React.FC = () => {
           Array.from({ length: t.floors }).map((_, f) => <Floor key={`${ti}-${f}`} p={p} tower={t} ti={ti} f={f} />)
         )}
 
+        {!light && TOWERS.slice(0, 2).map((t, i) => <SideRoof key={i} p={p} tower={t} />)}
+
+        {/* Construction banner on the main tower */}
+        {BANNER_ROWS.map((_, row) => <BannerRow key={row} p={p} row={row} gone={bannerGone} />)}
+
+        {/* Crew on the top deck */}
+        <motion.g style={{ y: deckY, opacity: crewOpacity }}>
+          <g transform={`translate(0,${MAIN_TOP})`}>
+            <Worker x={MAIN.x + 24} vest="#ff7a2f" walk={walk} range={9} />
+            <Worker x={MAIN.x + 62} vest={AQUA} walk={walk} range={-6} />
+            <Worker x={MAIN.x + 98} vest="#ff7a2f" walk={walk} range={3} />
+            {/* welding sparks */}
+            <motion.g style={{ opacity: spark }}>
+              <circle cx={MAIN.x + 108} cy="-6" r="2.2" fill="#fff" />
+              <path d={`M${MAIN.x + 108},-6 l6,-5 M${MAIN.x + 108},-6 l7,1 M${MAIN.x + 108},-6 l4,5 M${MAIN.x + 108},-6 l-4,-6`} stroke="#ffd866" strokeWidth="1" />
+            </motion.g>
+            {/* safety rail of the working deck */}
+            <path d={`M${MAIN.x},-10 H${MAIN.x + MAIN.w} M${MAIN.x},0 V-10 M${MAIN.x + MAIN.w / 2},0 V-10 M${MAIN.x + MAIN.w},0 V-10`} stroke="#ff7a2f" strokeWidth="1.2" fill="none" opacity="0.8" />
+          </g>
+        </motion.g>
+
         {/* Roof: parapet, plant room, antenna */}
         <motion.g style={{ opacity: roofOpacity, y: roofY }}>
           <rect x={MAIN.x - 6} y={MAIN_TOP - 8} width={MAIN.w + 12} height="8" fill="#c7d0da" />
           <rect x={MAIN.x + 18} y={MAIN_TOP - 30} width="44" height="22" fill="url(#wall)" stroke="#8795a8" />
           <line x1={MAIN.x + 92} y1={MAIN_TOP - 8} x2={MAIN.x + 92} y2={MAIN_TOP - 74} stroke={GOLD} strokeWidth="2.5" />
           <circle cx={MAIN.x + 92} cy={MAIN_TOP - 78} r="4" fill="#ff5a5a" />
+        </motion.g>
+
+        {/* Rooftop sign: the finished building carries the name */}
+        <motion.g style={{ opacity: finish }}>
+          <g transform={`translate(${MAIN.x + 60},${MAIN_TOP - 8}) scale(1.32) translate(${-(MAIN.x + 44)},${-(MAIN_TOP - 8)})`}>
+          <path d={`M${MAIN.x + 14},${MAIN_TOP - 8} V${MAIN_TOP - 40} M${MAIN.x + 78},${MAIN_TOP - 8} V${MAIN_TOP - 40}`} stroke="#8795a8" strokeWidth="2" />
+          <motion.rect x={MAIN.x - 2} y={MAIN_TOP - 78} width="92" height="44" rx="5" fill={GOLD} style={{ opacity: signGlow }} filter="url(#sign-blur)" />
+          <rect x={MAIN.x + 2} y={MAIN_TOP - 74} width="84" height="36" rx="3" fill="#0A1628" stroke={GOLD} strokeWidth="1.6" />
+          <image href={LOGO_MARK} x={MAIN.x + 66} y={MAIN_TOP - 69.5} width="15" height="20.7" />
+          <text x={MAIN.x + 35} y={MAIN_TOP - 54} textAnchor="middle" fontSize="15.5" fill="#fff" style={BRAND_FONT}>צמד ברזל</text>
+          <text x={MAIN.x + 35} y={MAIN_TOP - 43.5} textAnchor="middle" fontSize="6.2" fill={GOLD} style={{ fontFamily: 'Heebo, sans-serif', fontWeight: 700 }}>בונים ביטחון כלכלי</text>
+                  </g>
         </motion.g>
 
         {/* Tower crane */}
@@ -328,21 +530,48 @@ const BuildingBackdrop: React.FC = () => {
           <path d={`M24,${GROUND} L320,${GROUND} L308,${GROUND - 9} L36,${GROUND - 9} Z`} fill="#6b5330" />
           <path d={`M340,${GROUND} Q362,${GROUND - 34} 384,${GROUND} Z`} fill="#8a6a3b" />
         </motion.g>
-        {/* hoarding, pallets, cones */}
-        <g>
-          {[0, 1, 2].map((i) => (
-            <rect key={i} x={i * 8} y={GROUND - 26} width="6" height="26" fill={i % 2 ? '#e8edf2' : GOLD} opacity="0.85" />
-          ))}
-          <rect x="330" y={GROUND - 18} width="30" height="18" fill="#c7d0da" opacity="0.9" />
-          <rect x="333" y={GROUND - 30} width="24" height="12" fill="#aab6c4" opacity="0.9" />
-          <rect x="328" y={GROUND - 3} width="34" height="3" fill="#8a6a3b" />
+        {/* Site hoarding with the company boards (while building) */}
+        <motion.g style={{ opacity: hoardingOpacity }}>
+          {Array.from({ length: light ? 9 : 14 }).map((_, i) => {
+            const x0 = light ? 108 : 0;
+            return (
+              <g key={i}>
+                <rect x={x0 + i * 24} y={GROUND - 24} width="23" height="24" fill={i % 2 ? '#13263f' : '#0f2036'} stroke="#2a3d57" strokeWidth="0.6" />
+                <rect x={x0 + i * 24} y={GROUND - 24} width="23" height="2.4" fill={GOLD} opacity="0.85" />
+              </g>
+            );
+          })}
+          <BrandBoard x={light ? 134 : 22} y={GROUND - 20} />
+          {!light && <BrandBoard x={236} y={GROUND - 20} />}
+          {/* pallets + cones by the gate */}
+          <rect x="344" y={GROUND - 16} width="26" height="16" fill="#c7d0da" opacity="0.9" />
+          <rect x="347" y={GROUND - 27} width="20" height="11" fill="#aab6c4" opacity="0.9" />
           {[392, 430].map((x) => (
             <g key={x}>
               <path d={`M${x},${GROUND} L${x + 5},${GROUND - 15} L${x + 10},${GROUND} Z`} fill="#ff7a2f" />
               <rect x={x + 2.4} y={GROUND - 9} width="5.2" height="2.6" fill="#fff" />
             </g>
           ))}
-        </g>
+        </motion.g>
+
+        {/* Finished: lobby with the name, trees, street lamps */}
+        <motion.g style={{ opacity: finish }}>
+          <rect x={MAIN.x + 30} y={GROUND - 33} width="60" height="33" fill="#0b1626" />
+          <rect x={MAIN.x + 34} y={GROUND - 22} width="52" height="22" fill="url(#warm)" opacity="0.85" />
+          <path d={`M${MAIN.x + 60},${GROUND - 22} V${GROUND}`} stroke="#0b1626" strokeWidth="1.5" />
+          <rect x={MAIN.x + 22} y={GROUND - 36} width="76" height="4" fill="#c7d0da" />
+          <BrandBoard x={MAIN.x + 23} y={GROUND - 58} />
+          {[light ? 96 : 8, 372].map((x) => (
+            <g key={x}>
+              <path d={`M${x},${GROUND} V${GROUND - 62} h10`} stroke="#8795a8" strokeWidth="2.2" fill="none" />
+              <rect x={x + 7} y={GROUND - 64} width="9" height="4" rx="2" fill="#ffe9a6" />
+              <motion.circle cx={x + 11} cy={GROUND - 54} r="26" fill="url(#lamp)" style={{ opacity: lampGlow }} />
+            </g>
+          ))}
+        </motion.g>
+        {!light && <Tree x={70} grow={finish} s={0.9} />}
+        <Tree x={light ? 250 : 300} grow={finish} />
+        {!light && <Tree x={404} grow={finish} s={0.8} />}
 
         {/* Vehicles */}
         <g transform={`translate(0,${GROUND})`}>
