@@ -318,9 +318,29 @@ const useThrottled = (src: MotionValue<number>, ms: number) => {
 const BuildingBackdrop: React.FC = () => {
   // Phones get a lighter scene: the main tower only, and no spring smoothing (touch scroll is already smooth)
   const [light] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches);
-  const { scrollYProgress } = useScroll();
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
-  const p = useThrottled(light ? scrollYProgress : smooth, light ? 66 : 33);
+  const { scrollY } = useScroll();
+  // The build finishes when the testimonials section scrolls into view (on pages without it: at the page end)
+  const end = useMotionValue(1);
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const full = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const el = document.getElementById('testimonials');
+      const target = el ? el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.55 : full;
+      end.set(Math.max(1, Math.min(full, target)));
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
+    const ro = new ResizeObserver(queue);
+    ro.observe(document.body);
+    window.addEventListener('resize', queue);
+    window.addEventListener('hashchange', queue);
+    return () => { ro.disconnect(); window.removeEventListener('resize', queue); window.removeEventListener('hashchange', queue); if (raf) cancelAnimationFrame(raf); };
+  }, [end]);
+  const progress = useTransform([scrollY, end], ([y, e]: number[]) => Math.max(0, Math.min(1, y / e)));
+  const smooth = useSpring(progress, { stiffness: 90, damping: 24, mass: 0.4 });
+  const p = useThrottled(light ? progress : smooth, light ? 66 : 33);
   const towers = light ? [MAIN] : TOWERS;
 
   // Tower crane rides above the main tower, then leaves once the roof is on
