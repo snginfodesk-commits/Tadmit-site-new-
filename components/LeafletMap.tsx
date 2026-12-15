@@ -95,6 +95,7 @@ const LeafletMap: React.FC<Props> = ({ cities, active, setActive }) => {
           100% { transform: scale(2.2); opacity: 0; }
         }
         .leaflet-container { background: #0a1628 !important; }
+        .leaflet-tile-pane { filter: invert(1) hue-rotate(185deg) saturate(0.55) brightness(0.8) contrast(0.92); }
         .leaflet-control-zoom {
           border: 1px solid rgba(0,180,216,0.25) !important;
           border-radius: 12px !important;
@@ -122,10 +123,10 @@ const LeafletMap: React.FC<Props> = ({ cities, active, setActive }) => {
         scrollWheelZoom={false}
         doubleClickZoom={true}
       >
+        {/* OpenStreetMap tiles need no API key; the dark look comes from the CSS filter above */}
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-          subdomains="abcd"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           maxZoom={19}
         />
         <MapController cities={cities} active={active} />
