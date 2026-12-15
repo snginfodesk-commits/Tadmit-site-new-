@@ -4,14 +4,19 @@ import CircularGallery from './CircularGallery';
 import { MessageCircle } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 
+// Client messages with photos from signings mixed in between them
 const TESTIMONIAL_IMAGES = [
   { image: '/assets/testimonial-1.webp' },
+  { image: '/assets/testimonial-photo-1.webp' },
   { image: '/assets/testimonial-2.webp' },
   { image: '/assets/testimonial-3.webp' },
+  { image: '/assets/testimonial-photo-2.webp' },
   { image: '/assets/testimonial-4.webp' },
   { image: '/assets/testimonial-5.webp' },
+  { image: '/assets/testimonial-photo-3.webp' },
   { image: '/assets/testimonial-6.webp' },
   { image: '/assets/testimonial-7.webp' },
+  { image: '/assets/testimonial-photo-4.webp' },
   { image: '/assets/testimonial-8.webp' },
 ];
 
